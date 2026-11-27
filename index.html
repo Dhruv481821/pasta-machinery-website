@@ -3,35 +3,40 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ApexMach Industrial | Turnkey Pasta & Macaroni Manufacturing Plants</title>
-    <meta name="description" content="Leading manufacturer of heavy-duty commercial Pasta, Macaroni, and Extruded Snack making machines. Plants from 100 kg/hr to 1000 kg/hr with food-grade SS-304 and 1-Year Warranty.">
+    <title>PastaPro Machines | Commercial Pasta & Macaroni Making Machinery</title>
+    <meta name="description" content="Advanced machinery for your pasta business — from production to perfection. Extruders, Dryers, Ravioli and Packaging machines starting from ₹5,00,000 + GST.">
+    
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Tailwind CSS (CDN for zero-build static hosting) -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS (CDN) -->
     <script src="https://cdn.tailwindcss.com"></script>
+    
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
+
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
                         brand: {
-                            navy: '#0B132B',
-                            dark: '#1C2541',
-                            blue: '#3A506B',
-                            lightBlue: '#5BC0BE',
-                            orange: '#FF6B00',
-                            orangeHover: '#E55F00',
-                            slate: '#F4F7FB',
-                            accent: '#F97316'
+                            navy: '#0B1B38',
+                            navyDark: '#071226',
+                            navyLight: '#12254C',
+                            gold: '#FFB800',
+                            goldHover: '#E5A500',
+                            goldLight: '#FFF4D6',
+                            slateBg: '#F8F9FC',
+                            textDark: '#1E293B',
+                            textMuted: '#64748B'
                         }
                     },
                     fontFamily: {
                         heading: ['Outfit', 'sans-serif'],
-                        body: ['"Plus Jakarta Sans"', 'sans-serif']
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif']
                     }
                 }
             }
@@ -40,808 +45,593 @@
     <style>
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #F8F9FC;
         }
         h1, h2, h3, h4, .font-heading {
             font-family: 'Outfit', sans-serif;
         }
-        .hero-pattern {
-            background-color: #0B132B;
-            background-image: radial-gradient(rgba(255, 107, 0, 0.12) 1px, transparent 1px), radial-gradient(rgba(91, 192, 190, 0.08) 1px, #0B132B 1px);
-            background-size: 40px 40px;
-            background-position: 0 0, 20px 20px;
-        }
-        .glass-card {
-            background: rgba(28, 37, 65, 0.75);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+        /* Scalloped badge for pricing */
+        .scalloped-badge {
+            background: #FFB800;
+            position: relative;
+            box-shadow: 0 10px 25px -5px rgba(255, 184, 0, 0.4);
         }
         /* Custom scrollbar */
         ::-webkit-scrollbar {
-            width: 8px;
+            height: 6px;
+            width: 6px;
         }
         ::-webkit-scrollbar-track {
-            background: #0B132B;
+            background: #F1F5F9;
         }
         ::-webkit-scrollbar-thumb {
-            background: #FF6B00;
-            border-radius: 4px;
+            background: #FFB800;
+            border-radius: 9999px;
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-orange selection:text-white">
+<body class="text-slate-800 antialiased selection:bg-brand-gold selection:text-brand-navy">
 
-    <!-- TOP ANNOUNCEMENT BAR -->
-    <div class="bg-brand-navy text-xs sm:text-sm text-slate-300 border-b border-white/10 py-2 px-4">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
-            <div class="flex items-center gap-4 text-center sm:text-left">
-                <span class="inline-flex items-center gap-1.5 text-brand-orange font-semibold">
-                    <span class="w-2 h-2 rounded-full bg-brand-orange animate-ping"></span>
-                    Direct Factory Pricing
-                </span>
-                <span class="hidden md:inline text-slate-500">|</span>
-                <span class="hidden md:inline">Heavy-Duty Food-Grade SS-304 Machinery</span>
-                <span class="hidden lg:inline text-slate-500">|</span>
-                <span class="hidden lg:inline text-emerald-400 font-medium">Pan-India On-Site Installation & Training</span>
-            </div>
-            <div class="flex items-center gap-5 font-medium">
-                <a href="tel:+919876543210" class="hover:text-brand-orange transition-colors flex items-center gap-1.5">
-                    <i data-lucide="phone-call" class="w-3.5 h-3.5 text-brand-orange"></i>
+    <!-- 1. TOP BAR -->
+    <div class="bg-[#0B1424] text-white text-xs py-2.5 px-4 border-b border-white/10">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2">
+            <!-- Left Info -->
+            <div class="flex flex-wrap items-center justify-center md:justify-start gap-4 sm:gap-6 text-slate-300">
+                <a href="tel:+919876543210" class="flex items-center gap-1.5 hover:text-brand-gold transition-colors">
+                    <i data-lucide="phone" class="w-3.5 h-3.5 text-brand-gold"></i>
                     <span>+91 98765 43210</span>
                 </a>
-                <a href="#contact" class="hover:text-brand-orange transition-colors flex items-center gap-1.5">
-                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-brand-orange"></i>
-                    <span>Factory: Industrial Area, Phase-2</span>
+                <a href="mailto:sales@pastapro.in" class="flex items-center gap-1.5 hover:text-brand-gold transition-colors">
+                    <i data-lucide="mail" class="w-3.5 h-3.5 text-brand-gold"></i>
+                    <span>sales@pastapro.in</span>
                 </a>
+                <span class="flex items-center gap-1.5 text-slate-400">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-brand-gold"></i>
+                    <span>New Delhi, India</span>
+                </span>
+            </div>
+            <!-- Right Trust Signal -->
+            <div class="flex items-center gap-1.5 text-slate-200 font-medium">
+                <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
+                <span>Trusted by 500+ Businesses</span>
             </div>
         </div>
     </div>
 
-    <!-- MAIN NAVIGATION -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+    <!-- 2. NAVBAR -->
+    <header class="sticky top-0 z-40 bg-white shadow-sm border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            
             <!-- Brand Logo -->
-            <a href="#" class="flex items-center gap-3 group">
-                <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-brand-navy to-brand-blue flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
-                    <i data-lucide="cog" class="w-6 h-6 text-brand-orange"></i>
+            <a href="#" class="flex items-center gap-3 flex-shrink-0 group">
+                <div class="w-12 h-12 rounded-xl bg-brand-navy flex items-center justify-center text-brand-gold shadow-md group-hover:scale-105 transition-transform">
+                    <!-- Gear with Wheat icon representation -->
+                    <div class="relative flex items-center justify-center">
+                        <i data-lucide="cog" class="w-7 h-7 text-brand-gold"></i>
+                        <i data-lucide="wheat" class="w-4 h-4 text-white absolute"></i>
+                    </div>
                 </div>
                 <div>
-                    <span class="text-2xl font-black tracking-tight text-brand-navy font-heading flex items-center gap-1">
-                        APEX<span class="text-brand-orange">MACH</span>
-                    </span>
-                    <span class="text-[10px] block uppercase tracking-wider font-semibold text-slate-500 -mt-1">
-                        Pasta & Food Machinery Corp.
+                    <div class="text-2xl font-black tracking-tight text-brand-navy font-heading flex items-center leading-none">
+                        Pasta<span class="text-brand-gold">Pro</span>
+                    </div>
+                    <span class="text-xs uppercase tracking-wider font-bold text-slate-500 block mt-0.5">
+                        Machines
                     </span>
                 </div>
             </a>
 
-            <!-- Desktop Nav Links -->
-            <nav class="hidden lg:flex items-center gap-8 text-sm font-semibold text-slate-700">
-                <a href="#machines" class="hover:text-brand-orange transition-colors">Our Machines</a>
-                <a href="#turnkey" class="hover:text-brand-orange transition-colors">Turnkey Plants</a>
-                <a href="#shapes" class="hover:text-brand-orange transition-colors">Die Shapes</a>
-                <a href="#calculator" class="hover:text-brand-orange transition-colors flex items-center gap-1">
-                    <span>Capacity Estimator</span>
-                    <span class="bg-amber-100 text-amber-800 text-[10px] font-bold px-1.5 py-0.5 rounded">NEW</span>
-                </a>
-                <a href="#why-us" class="hover:text-brand-orange transition-colors">Why ApexMach</a>
-                <a href="#contact" class="hover:text-brand-orange transition-colors">Contact</a>
+            <!-- Nav Links -->
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-700">
+                <a href="#" class="text-brand-navy font-bold border-b-2 border-brand-gold pb-1">Home</a>
+                <div class="relative group">
+                    <button class="flex items-center gap-1 hover:text-brand-gold transition-colors py-2">
+                        <span>Machines</span>
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-hover:rotate-180 transition-transform"></i>
+                    </button>
+                    <!-- Dropdown -->
+                    <div class="absolute top-full left-0 hidden group-hover:block w-56 bg-white rounded-xl shadow-xl border border-slate-100 p-2 z-50">
+                        <a href="#categories" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-amber-50 hover:text-brand-navy rounded-lg">Pasta Extruder</a>
+                        <a href="#categories" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-amber-50 hover:text-brand-navy rounded-lg">Ravioli Making</a>
+                        <a href="#categories" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-amber-50 hover:text-brand-navy rounded-lg">Pasta Drying Chamber</a>
+                        <a href="#categories" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-amber-50 hover:text-brand-navy rounded-lg">Automatic Packaging</a>
+                        <a href="#turnkey-section" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-amber-50 hover:text-brand-navy rounded-lg">Turnkey Plant Lines</a>
+                    </div>
+                </div>
+                <a href="#about" class="hover:text-brand-gold transition-colors">About Us</a>
+                <a href="#services" class="hover:text-brand-gold transition-colors">Our Services</a>
+                <a href="#why-us" class="hover:text-brand-gold transition-colors">Why Us</a>
+                <a href="#contact" class="hover:text-brand-gold transition-colors">Contact</a>
             </nav>
 
-            <!-- Action Buttons -->
+            <!-- Search Bar + CTA -->
             <div class="flex items-center gap-3">
-                <a href="https://wa.me/919876543210?text=Hello%2C%20I%20am%20interested%20in%20Pasta%20Making%20Machines.%20Please%20share%20quotation." 
-                   target="_blank"
-                   class="hidden sm:inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-4 py-2.5 rounded-lg shadow-sm hover:shadow transition-all">
-                    <i data-lucide="message-circle" class="w-4 h-4"></i>
-                    <span>WhatsApp Quote</span>
-                </a>
-                <a href="#contact" 
-                   class="inline-flex items-center gap-2 bg-brand-orange hover:bg-brand-orangeHover text-white text-sm font-bold px-5 py-2.5 rounded-lg shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5">
-                    <span>Get Best Price</span>
+                <!-- Search input pill -->
+                <div class="hidden sm:flex items-center bg-slate-100 rounded-full px-3.5 py-2 border border-slate-200 focus-within:border-brand-gold focus-within:bg-white transition-all w-48 md:w-56">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 mr-2 flex-shrink-0"></i>
+                    <input type="text" id="machineSearchInput" placeholder="Search machines..." class="bg-transparent text-xs text-slate-800 placeholder-slate-400 outline-none w-full">
+                </div>
+
+                <!-- Request a Quote Yellow Button -->
+                <button onclick="openQuoteModal('General Inquiry')" 
+                        class="inline-flex items-center gap-2 bg-brand-gold hover:bg-brand-goldHover text-brand-navy text-xs sm:text-sm font-extrabold px-5 py-2.5 rounded-full shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5 flex-shrink-0">
+                    <span>Request a Quote</span>
                     <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                </a>
+                </button>
+
                 <!-- Mobile Menu Button -->
-                <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100">
+                <button id="mobileNavToggle" class="lg:hidden p-2 text-slate-700 hover:bg-slate-100 rounded-lg">
                     <i data-lucide="menu" class="w-6 h-6"></i>
                 </button>
             </div>
         </div>
 
-        <!-- Mobile Menu Dropdown -->
-        <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 py-6 space-y-4 shadow-xl">
-            <a href="#machines" class="block text-base font-medium text-slate-800 hover:text-brand-orange mobile-link">Our Machines</a>
-            <a href="#turnkey" class="block text-base font-medium text-slate-800 hover:text-brand-orange mobile-link">Turnkey Plants</a>
-            <a href="#shapes" class="block text-base font-medium text-slate-800 hover:text-brand-orange mobile-link">Die Shapes</a>
-            <a href="#calculator" class="block text-base font-medium text-slate-800 hover:text-brand-orange mobile-link">Capacity Estimator</a>
-            <a href="#why-us" class="block text-base font-medium text-slate-800 hover:text-brand-orange mobile-link">Why ApexMach</a>
-            <a href="#contact" class="block text-base font-medium text-slate-800 hover:text-brand-orange mobile-link">Contact</a>
-            <div class="pt-4 border-t border-slate-100 flex flex-col gap-2">
-                <a href="https://wa.me/919876543210?text=Hello%2C%20I%20am%20interested%20in%20Pasta%20Making%20Machines." 
-                   class="w-full text-center bg-emerald-600 text-white font-semibold py-3 rounded-lg flex items-center justify-center gap-2">
-                    <i data-lucide="message-circle" class="w-5 h-5"></i>
-                    <span>Chat on WhatsApp</span>
-                </a>
-            </div>
+        <!-- Mobile Drawer -->
+        <div id="mobileDrawer" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 py-4 space-y-3">
+            <input type="text" id="mobileSearchInput" placeholder="Search machines..." class="w-full bg-slate-100 rounded-full px-4 py-2.5 text-xs outline-none border border-slate-200 mb-2">
+            <a href="#" class="block font-bold text-brand-navy text-sm">Home</a>
+            <a href="#categories" class="block font-semibold text-slate-600 text-sm">Machines & Categories</a>
+            <a href="#about" class="block font-semibold text-slate-600 text-sm">About Us</a>
+            <a href="#calculator" class="block font-semibold text-slate-600 text-sm">Capacity Estimator</a>
+            <a href="#why-us" class="block font-semibold text-slate-600 text-sm">Why Us</a>
+            <a href="#contact" class="block font-semibold text-slate-600 text-sm">Contact</a>
         </div>
     </header>
 
-    <!-- HERO SECTION -->
-    <section class="hero-pattern text-white pt-16 pb-24 md:py-28 relative overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-t from-brand-navy via-transparent to-transparent pointer-events-none"></div>
+    <!-- 3. HERO SECTION (Curved Bottom Deep Navy Container) -->
+    <section class="px-2 sm:px-4 lg:px-6 pt-3 pb-6">
+        <div class="max-w-7xl mx-auto bg-brand-navy rounded-3xl lg:rounded-[2.5rem] text-white overflow-hidden shadow-2xl relative">
+            
+            <!-- Subtle background lighting -->
+            <div class="absolute -top-32 -right-32 w-96 h-96 bg-brand-gold/15 rounded-full blur-3xl pointer-events-none"></div>
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
                 
-                <!-- Left Column: Copy & Trust Signals -->
-                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-dark/90 border border-brand-orange/30 text-brand-orange text-xs sm:text-sm font-semibold tracking-wide">
-                        <i data-lucide="shield-check" class="w-4 h-4"></i>
-                        <span>ISO 9001:2015 Certified Machinery Manufacturer</span>
+                <!-- Left Content -->
+                <div class="p-6 sm:p-10 lg:p-14 lg:col-span-6 space-y-5 z-10">
+                    
+                    <!-- Tagline with line -->
+                    <div class="flex items-center gap-2">
+                        <span class="text-[11px] sm:text-xs font-bold tracking-widest text-slate-300 uppercase">
+                            AUTOMATIC • HIGH PERFORMANCE • LONG LASTING
+                        </span>
+                        <span class="h-0.5 w-8 bg-brand-gold inline-block"></span>
                     </div>
 
-                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15] font-heading">
-                        Commercial <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-orange to-amber-300">Pasta & Macaroni</span> Making Plants
+                    <!-- Heading -->
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black font-heading leading-[1.1] tracking-tight">
+                        Pasta Making <br>
+                        <span class="text-brand-gold">Machines</span>
                     </h1>
 
-                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed mx-auto lg:mx-0">
-                        From <strong class="text-white font-semibold">100 kg/hr standalone extruders</strong> to <strong class="text-white font-semibold">1,000 kg/hr fully continuous turnkey plants</strong>. Engineered with food-grade SS-304, high-torque gearboxes, and automated moisture-controlled drying systems.
+                    <!-- Description -->
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-lg">
+                        Advanced machinery for your pasta business — from production to perfection. Engineered with food-grade SS-304, high extrusion torque, and precision moisture control.
                     </p>
 
-                    <!-- Price & Range Callout -->
-                    <div class="p-4 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm max-w-xl mx-auto lg:mx-0">
-                        <div class="flex flex-wrap items-center justify-between gap-3 text-sm">
-                            <div>
-                                <span class="text-slate-400 block text-xs uppercase font-medium">Machine Range Starting From</span>
-                                <span class="text-2xl font-black text-brand-orange font-heading">₹5,00,000*</span>
-                            </div>
-                            <div class="h-8 w-px bg-white/10 hidden sm:block"></div>
-                            <div>
-                                <span class="text-slate-400 block text-xs uppercase font-medium">Complete Turnkey Plants Up To</span>
-                                <span class="text-2xl font-black text-white font-heading">₹50,00,000+</span>
-                            </div>
-                            <div class="h-8 w-px bg-white/10 hidden sm:block"></div>
-                            <div>
-                                <span class="text-slate-400 block text-xs uppercase font-medium">Warranty</span>
-                                <span class="text-sm font-bold text-emerald-400 flex items-center gap-1 mt-1">
-                                    <i data-lucide="check-circle-2" class="w-4 h-4"></i> 1 Year Free Service
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- CTA Buttons -->
-                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
-                        <a href="#machines" 
-                           class="w-full sm:w-auto text-center px-8 py-4 bg-brand-orange hover:bg-brand-orangeHover text-white font-bold text-base rounded-xl shadow-xl shadow-brand-orange/20 transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
-                            <span>Explore Machines & Prices</span>
-                            <i data-lucide="chevron-down" class="w-5 h-5"></i>
+                    <!-- Buttons Row -->
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <a href="#categories" 
+                           class="inline-flex items-center gap-2 bg-brand-gold hover:bg-brand-goldHover text-brand-navy font-black text-xs sm:text-sm px-6 py-3.5 rounded-full shadow-lg transition-all transform hover:-translate-y-0.5">
+                            <span>Explore Machines</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
                         </a>
-                        <a href="https://wa.me/919876543210?text=Hi%2C%20I%20want%20to%20discuss%20a%20new%20Pasta%20Machinery%20order." 
-                           target="_blank"
-                           class="w-full sm:w-auto text-center px-6 py-4 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-semibold text-base rounded-xl transition-all flex items-center justify-center gap-2">
-                            <i data-lucide="message-circle" class="w-5 h-5 text-emerald-400"></i>
-                            <span>Chat with Senior Engineer</span>
-                        </a>
+
+                        <button onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ')" 
+                                class="inline-flex items-center gap-2 bg-brand-navyDark/90 hover:bg-black/90 text-white font-semibold text-xs sm:text-sm px-5 py-3.5 rounded-full border border-white/20 transition-all hover:scale-105">
+                            <i data-lucide="play" class="w-4 h-4 fill-white text-white"></i>
+                            <span>Watch Demo</span>
+                        </button>
                     </div>
 
-                    <!-- Key Trust Bullets -->
-                    <div class="pt-4 grid grid-cols-2 sm:grid-cols-3 gap-3 text-left">
-                        <div class="flex items-center gap-2 text-xs sm:text-sm text-slate-300">
-                            <i data-lucide="check-circle" class="w-4 h-4 text-brand-orange flex-shrink-0"></i>
-                            <span>Food-Grade SS-304/316</span>
+                    <!-- Mini Spec Badges -->
+                    <div class="pt-4 flex flex-wrap items-center gap-4 text-xs text-slate-300 border-t border-white/10">
+                        <div class="flex items-center gap-1.5">
+                            <i data-lucide="check" class="w-4 h-4 text-brand-gold"></i>
+                            <span>100% SS-304 Food Grade</span>
                         </div>
-                        <div class="flex items-center gap-2 text-xs sm:text-sm text-slate-300">
-                            <i data-lucide="check-circle" class="w-4 h-4 text-brand-orange flex-shrink-0"></i>
-                            <span>All Pasta Shapes (Penne, Macaroni)</span>
+                        <div class="flex items-center gap-1.5">
+                            <i data-lucide="check" class="w-4 h-4 text-brand-gold"></i>
+                            <span>1-Year Free Service</span>
                         </div>
-                        <div class="flex items-center gap-2 text-xs sm:text-sm text-slate-300">
-                            <i data-lucide="check-circle" class="w-4 h-4 text-brand-orange flex-shrink-0"></i>
-                            <span>Low Electricity Consumption</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right Column: Interactive Machine Highlight Card -->
-                <div class="lg:col-span-5">
-                    <div class="glass-card rounded-2xl p-6 sm:p-8 relative shadow-2xl overflow-hidden border border-white/15">
-                        <div class="absolute -top-12 -right-12 w-48 h-48 bg-brand-orange/20 rounded-full blur-3xl pointer-events-none"></div>
-
-                        <!-- Card Header -->
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="bg-brand-orange/20 text-brand-orange text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider border border-brand-orange/30">
-                                Featured Turnkey Plant
-                            </span>
-                            <span class="text-xs text-slate-400 font-medium">Model: APEX-PLANT-500</span>
-                        </div>
-
-                        <!-- Machine Image Representation -->
-                        <div class="relative rounded-xl overflow-hidden mb-6 bg-slate-900 border border-white/10 group">
-                            <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=900&q=80" 
-                                 alt="Industrial Pasta Extruder Machine" 
-                                 class="w-full h-56 object-cover transform group-hover:scale-105 transition-transform duration-500 opacity-90">
-                            <div class="absolute inset-0 bg-gradient-to-t from-brand-navy via-transparent to-transparent"></div>
-                            <div class="absolute bottom-3 left-3 right-3 flex justify-between items-end">
-                                <div>
-                                    <span class="text-xs text-brand-orange font-bold uppercase tracking-wider block">Production Capacity</span>
-                                    <span class="text-lg font-bold text-white">350 - 500 kg / Hour</span>
-                                </div>
-                                <button onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ')" 
-                                        class="bg-white/20 hover:bg-white/30 backdrop-blur-md text-white p-2.5 rounded-full border border-white/30 transition-all hover:scale-110">
-                                    <i data-lucide="play" class="w-4 h-4 fill-white"></i>
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- Quick Specs Grid -->
-                        <div class="grid grid-cols-2 gap-3 mb-6">
-                            <div class="bg-white/5 p-3 rounded-lg border border-white/5">
-                                <span class="text-xs text-slate-400 block">Raw Material</span>
-                                <span class="text-sm font-semibold text-slate-100">Semolina (Suji) / Maida</span>
-                            </div>
-                            <div class="bg-white/5 p-3 rounded-lg border border-white/5">
-                                <span class="text-xs text-slate-400 block">Electric Power</span>
-                                <span class="text-sm font-semibold text-slate-100">45 HP / 3-Phase</span>
-                            </div>
-                            <div class="bg-white/5 p-3 rounded-lg border border-white/5">
-                                <span class="text-xs text-slate-400 block">Shapes Supported</span>
-                                <span class="text-sm font-semibold text-slate-100">Penne, Macaroni, Shells</span>
-                            </div>
-                            <div class="bg-white/5 p-3 rounded-lg border border-white/5">
-                                <span class="text-xs text-slate-400 block">Plant Automation</span>
-                                <span class="text-sm font-semibold text-emerald-400">Fully Automatic (PLC)</span>
-                            </div>
-                        </div>
-
-                        <!-- Action in Card -->
-                        <div class="space-y-3">
-                            <button onclick="openQuoteModal('Fully Automatic Turnkey Pasta Plant (500 kg/hr)')" 
-                                    class="w-full py-3.5 bg-gradient-to-r from-brand-orange to-amber-500 hover:from-brand-orangeHover hover:to-amber-600 text-white font-bold rounded-xl shadow-lg transition-all flex items-center justify-center gap-2">
-                                <i data-lucide="file-text" class="w-4 h-4"></i>
-                                <span>Request Quotation & Layout Plan</span>
-                            </button>
-                            <p class="text-center text-[11px] text-slate-400">
-                                Includes detailed factory floor CAD layout & ROI estimation sheet.
-                            </p>
+                        <div class="flex items-center gap-1.5">
+                            <i data-lucide="check" class="w-4 h-4 text-brand-gold"></i>
+                            <span>Pan-India Setup</span>
                         </div>
                     </div>
                 </div>
 
-            </div>
-        </div>
+                <!-- Right Hero Image with Gold Sunburst Price Badge -->
+                <div class="lg:col-span-6 relative p-4 sm:p-8 flex items-center justify-center">
+                    
+                    <!-- Machinery Image with Pasta Extrusion -->
+                    <div class="relative w-full rounded-2xl overflow-hidden shadow-2xl group border border-white/10">
+                        <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80" 
+                             alt="PastaPro Commercial Pasta Extruder Machine" 
+                             class="w-full h-[320px] sm:h-[400px] object-cover group-hover:scale-102 transition-transform duration-700">
+                        
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/80 via-transparent to-transparent"></div>
 
-        <!-- STATS BAR -->
-        <div class="mt-16 border-t border-white/10 bg-black/30 backdrop-blur-sm py-8">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-                    <div>
-                        <div class="text-3xl sm:text-4xl font-extrabold text-brand-orange font-heading">150+</div>
-                        <div class="text-xs sm:text-sm text-slate-300 font-medium mt-1">Plants Commissioned</div>
+                        <!-- Pasta Nests & Conveyor highlight tag -->
+                        <div class="absolute bottom-4 left-4 bg-black/60 backdrop-blur-md px-3.5 py-2 rounded-xl border border-white/20 text-white text-xs">
+                            <span class="text-brand-gold font-bold block">Capacity Range</span>
+                            <span class="font-semibold">100 kg/hr up to 1,000 kg/hr Turnkey</span>
+                        </div>
                     </div>
-                    <div>
-                        <div class="text-3xl sm:text-4xl font-extrabold text-white font-heading">5L - 50L</div>
-                        <div class="text-xs sm:text-sm text-slate-300 font-medium mt-1">Machine Budget Range</div>
+
+                    <!-- Scalloped Gold Price Badge (Exactly as in uploaded UI) -->
+                    <div class="absolute top-6 right-6 sm:top-10 sm:right-10 z-20 w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-brand-gold text-brand-navy flex flex-col items-center justify-center text-center shadow-2xl border-4 border-white/40 transform hover:scale-105 transition-transform">
+                        <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider">Starting</span>
+                        <span class="text-base sm:text-lg font-black font-heading leading-tight">₹5,00,000</span>
+                        <span class="text-[10px] sm:text-[11px] font-bold text-brand-navy/80">+ GST</span>
                     </div>
-                    <div>
-                        <div class="text-3xl sm:text-4xl font-extrabold text-brand-orange font-heading">100%</div>
-                        <div class="text-xs sm:text-sm text-slate-300 font-medium mt-1">Food-Grade SS Material</div>
-                    </div>
-                    <div>
-                        <div class="text-3xl sm:text-4xl font-extrabold text-white font-heading">24/7</div>
-                        <div class="text-xs sm:text-sm text-slate-300 font-medium mt-1">Pan-India Support Engineers</div>
-                    </div>
+
                 </div>
+
             </div>
         </div>
     </section>
 
-    <!-- INTERACTIVE MACHINE CATALOG WITH FILTERS -->
-    <section id="machines" class="py-20 bg-slate-100">
+    <!-- 4. OUR MACHINE CATEGORIES SECTION (CAROUSEL / GRID) -->
+    <section id="categories" class="py-12 bg-transparent">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
-            <div class="text-center max-w-3xl mx-auto mb-12">
-                <span class="text-brand-orange text-xs sm:text-sm font-bold uppercase tracking-widest bg-orange-100 px-3 py-1 rounded-full">
-                    Industrial Machine Catalog
-                </span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy mt-3 font-heading">
-                    Engineered For Heavy Continuous Production
-                </h2>
-                <p class="text-slate-600 mt-3 text-base">
-                    Compare technical specifications, capacities, and power ratings. Every machine is custom-manufactured to client specifications.
-                </p>
-            </div>
-
-            <!-- Filter Tabs -->
-            <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-12" id="filterContainer">
-                <button class="filter-btn active px-5 py-2.5 rounded-xl font-bold text-sm bg-brand-navy text-white shadow-sm transition-all" data-category="all">
-                    All Machines (6)
-                </button>
-                <button class="filter-btn px-5 py-2.5 rounded-xl font-semibold text-sm bg-white text-slate-700 hover:bg-slate-200 transition-all border border-slate-300" data-category="extruder">
-                    Pasta Extruders
-                </button>
-                <button class="filter-btn px-5 py-2.5 rounded-xl font-semibold text-sm bg-white text-slate-700 hover:bg-slate-200 transition-all border border-slate-300" data-category="dryer">
-                    Dryers & Roasters
-                </button>
-                <button class="filter-btn px-5 py-2.5 rounded-xl font-semibold text-sm bg-white text-slate-700 hover:bg-slate-200 transition-all border border-slate-300" data-category="turnkey">
-                    Complete Turnkey Plants
-                </button>
-                <button class="filter-btn px-5 py-2.5 rounded-xl font-semibold text-sm bg-white text-slate-700 hover:bg-slate-200 transition-all border border-slate-300" data-category="packaging">
-                    Packaging & Ancillary
-                </button>
-            </div>
-
-            <!-- Machine Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="machineGrid">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
                 
-                <!-- Machine 1: Semi-Auto Extruder -->
-                <div class="machine-card bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col" data-category="extruder">
-                    <div class="relative bg-slate-900 h-56 overflow-hidden group">
-                        <img src="https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=800&q=80" 
-                             alt="Commercial Pasta Extruder" 
-                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        <span class="absolute top-3 left-3 bg-brand-navy/90 text-white text-xs font-bold px-3 py-1 rounded-md backdrop-blur-sm border border-white/20">
-                            Model: APEX-EXT-120
-                        </span>
-                        <span class="absolute top-3 right-3 bg-amber-500 text-white text-xs font-bold px-2.5 py-1 rounded-md">
-                            Entry Plant
-                        </span>
+                <!-- Left Intro Card -->
+                <div class="md:col-span-3 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-100 flex flex-col justify-between">
+                    <div>
+                        <div class="h-1 w-10 bg-brand-gold rounded-full mb-4"></div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy font-heading leading-tight mb-3">
+                            Our Machine <br>Categories
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+                            Find the perfect machine for your pasta production needs.
+                        </p>
                     </div>
 
-                    <div class="p-6 flex-1 flex flex-col">
-                        <div class="flex justify-between items-start mb-2">
-                            <h3 class="text-xl font-bold text-brand-navy font-heading">
-                                Semi-Automatic Short Pasta Extruder
-                            </h3>
-                        </div>
-                        <p class="text-xs text-slate-500 mb-4 line-clamp-2">
-                            Ideal for small-scale startups. Features vacuum mixing chamber and interchangeable bronze/Teflon dies.
-                        </p>
-
-                        <!-- Specs list -->
-                        <div class="bg-slate-50 rounded-xl p-3 mb-6 space-y-2 text-xs border border-slate-100">
-                            <div class="flex justify-between">
-                                <span class="text-slate-500 font-medium">Capacity:</span>
-                                <span class="font-bold text-slate-800">100 - 150 kg/hr</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-slate-500 font-medium">Power Rating:</span>
-                                <span class="font-bold text-slate-800">15 HP (11 kW)</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-slate-500 font-medium">Material:</span>
-                                <span class="font-bold text-slate-800">Contact Parts SS-304</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-slate-500 font-medium">Price Bracket:</span>
-                                <span class="font-extrabold text-brand-orange text-sm">Approx ₹5.5L - ₹7.5L*</span>
-                            </div>
-                        </div>
-
-                        <!-- Card Buttons -->
-                        <div class="mt-auto grid grid-cols-2 gap-2">
-                            <button onclick="openDetailModal('APEX-EXT-120')" 
-                                    class="py-2.5 px-3 border border-slate-300 hover:border-brand-navy text-slate-700 hover:text-brand-navy text-xs font-bold rounded-lg transition-colors flex items-center justify-center gap-1.5">
-                                <i data-lucide="info" class="w-3.5 h-3.5"></i>
-                                <span>Tech Specs</span>
-                            </button>
-                            <button onclick="openQuoteModal('Semi-Automatic Pasta Extruder (100-150 kg/hr)')" 
-                                    class="py-2.5 px-3 bg-brand-orange hover:bg-brand-orangeHover text-white text-xs font-bold rounded-lg shadow-sm transition-colors flex items-center justify-center gap-1.5">
-                                <i data-lucide="send" class="w-3.5 h-3.5"></i>
-                                <span>Get Quote</span>
-                            </button>
-                        </div>
+                    <div class="pt-6">
+                        <a href="#featured" 
+                           class="inline-flex items-center gap-2 bg-brand-navy hover:bg-brand-navyLight text-white text-xs font-bold px-5 py-3 rounded-full shadow-md transition-all">
+                            <span>View All Machines</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </a>
                     </div>
                 </div>
 
-                <!-- Machine 2: Heavy-Duty Extruder -->
-                <div class="machine-card bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col" data-category="extruder">
-                    <div class="relative bg-slate-900 h-56 overflow-hidden group">
-                        <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80" 
-                             alt="Heavy Duty Pasta Extruder" 
-                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        <span class="absolute top-3 left-3 bg-brand-navy/90 text-white text-xs font-bold px-3 py-1 rounded-md backdrop-blur-sm border border-white/20">
-                            Model: APEX-EXT-300
-                        </span>
-                        <span class="absolute top-3 right-3 bg-emerald-600 text-white text-xs font-bold px-2.5 py-1 rounded-md">
-                            Best Seller
-                        </span>
-                    </div>
-
-                    <div class="p-6 flex-1 flex flex-col">
-                        <div class="flex justify-between items-start mb-2">
-                            <h3 class="text-xl font-bold text-brand-navy font-heading">
-                                Continuous Vacuum Pasta Extruder
-                            </h3>
+                <!-- Right Category Cards Grid (5 categories from uploaded UI) -->
+                <div class="md:col-span-9 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+                    
+                    <!-- Cat 1: Extruder -->
+                    <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 hover:shadow-md hover:border-brand-gold transition-all flex flex-col justify-between group cursor-pointer" onclick="openDetailModal('APEX-EXT-120')">
+                        <div class="h-28 rounded-xl bg-slate-50 overflow-hidden mb-3 flex items-center justify-center p-2">
+                            <img src="https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=400&q=80" 
+                                 alt="Pasta Extruder Machines" 
+                                 class="max-h-full object-contain group-hover:scale-105 transition-transform duration-300">
                         </div>
-                        <p class="text-xs text-slate-500 mb-4 line-clamp-2">
-                            Equipped with Italian-design extrusion screws, automated water cooling jacket, and pre-mixer tank.
-                        </p>
-
-                        <!-- Specs list -->
-                        <div class="bg-slate-50 rounded-xl p-3 mb-6 space-y-2 text-xs border border-slate-100">
-                            <div class="flex justify-between">
-                                <span class="text-slate-500 font-medium">Capacity:</span>
-                                <span class="font-bold text-slate-800">250 - 300 kg/hr</span>
+                        <div class="flex items-center justify-between gap-1 pt-1">
+                            <span class="text-xs font-bold text-brand-navy leading-tight group-hover:text-amber-600 transition-colors">
+                                Pasta Extruder Machines
+                            </span>
+                            <div class="w-7 h-7 rounded-full bg-brand-gold text-brand-navy flex items-center justify-center flex-shrink-0 group-hover:bg-brand-navy group-hover:text-white transition-colors">
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                             </div>
-                            <div class="flex justify-between">
-                                <span class="text-slate-500 font-medium">Power Rating:</span>
-                                <span class="font-bold text-slate-800">28 HP (21 kW)</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-slate-500 font-medium">Cooling System:</span>
-                                <span class="font-bold text-slate-800">Circulating Chilled Water</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-slate-500 font-medium">Price Bracket:</span>
-                                <span class="font-extrabold text-brand-orange text-sm">Approx ₹11L - ₹15L*</span>
-                            </div>
-                        </div>
-
-                        <!-- Card Buttons -->
-                        <div class="mt-auto grid grid-cols-2 gap-2">
-                            <button onclick="openDetailModal('APEX-EXT-300')" 
-                                    class="py-2.5 px-3 border border-slate-300 hover:border-brand-navy text-slate-700 hover:text-brand-navy text-xs font-bold rounded-lg transition-colors flex items-center justify-center gap-1.5">
-                                <i data-lucide="info" class="w-3.5 h-3.5"></i>
-                                <span>Tech Specs</span>
-                            </button>
-                            <button onclick="openQuoteModal('Continuous Vacuum Pasta Extruder (250-300 kg/hr)')" 
-                                    class="py-2.5 px-3 bg-brand-orange hover:bg-brand-orangeHover text-white text-xs font-bold rounded-lg shadow-sm transition-colors flex items-center justify-center gap-1.5">
-                                <i data-lucide="send" class="w-3.5 h-3.5"></i>
-                                <span>Get Quote</span>
-                            </button>
                         </div>
                     </div>
-                </div>
 
-                <!-- Machine 3: Industrial Dryer -->
-                <div class="machine-card bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col" data-category="dryer">
-                    <div class="relative bg-slate-900 h-56 overflow-hidden group">
-                        <img src="https://images.unsplash.com/photo-1504917599217-d4dc5ebe6122?auto=format&fit=crop&w=800&q=80" 
-                             alt="Pasta Dryer Machine" 
-                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        <span class="absolute top-3 left-3 bg-brand-navy/90 text-white text-xs font-bold px-3 py-1 rounded-md backdrop-blur-sm border border-white/20">
-                            Model: APEX-DRY-5T
-                        </span>
-                        <span class="absolute top-3 right-3 bg-blue-600 text-white text-xs font-bold px-2.5 py-1 rounded-md">
-                            Energy Saver
-                        </span>
-                    </div>
-
-                    <div class="p-6 flex-1 flex flex-col">
-                        <div class="flex justify-between items-start mb-2">
-                            <h3 class="text-xl font-bold text-brand-navy font-heading">
-                                5-Tier Continuous Circulation Dryer
-                            </h3>
+                    <!-- Cat 2: Pasta Making -->
+                    <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 hover:shadow-md hover:border-brand-gold transition-all flex flex-col justify-between group cursor-pointer" onclick="openDetailModal('APEX-EXT-300')">
+                        <div class="h-28 rounded-xl bg-slate-50 overflow-hidden mb-3 flex items-center justify-center p-2">
+                            <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=400&q=80" 
+                                 alt="Pasta Making Machines" 
+                                 class="max-h-full object-contain group-hover:scale-105 transition-transform duration-300">
                         </div>
-                        <p class="text-xs text-slate-500 mb-4 line-clamp-2">
-                            Uniform temperature & humidity control for crack-free drying. Compatible with Steam, Electric, or Gas heat.
-                        </p>
-
-                        <!-- Specs list -->
-                        <div class="bg-slate-50 rounded-xl p-3 mb-6 space-y-2 text-xs border border-slate-100">
-                            <div class="flex justify-between">
-                                <span class="text-slate-500 font-medium">Batch / Flow:</span>
-                                <span class="font-bold text-slate-800">300 - 600 kg/hr</span>
+                        <div class="flex items-center justify-between gap-1 pt-1">
+                            <span class="text-xs font-bold text-brand-navy leading-tight group-hover:text-amber-600 transition-colors">
+                                Pasta Making Machines
+                            </span>
+                            <div class="w-7 h-7 rounded-full bg-brand-gold text-brand-navy flex items-center justify-center flex-shrink-0 group-hover:bg-brand-navy group-hover:text-white transition-colors">
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                             </div>
-                            <div class="flex justify-between">
-                                <span class="text-slate-500 font-medium">Heating Mode:</span>
-                                <span class="font-bold text-slate-800">Electric / Gas / Steam</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-slate-500 font-medium">Insulation:</span>
-                                <span class="font-bold text-slate-800">100mm High-Density Rockwool</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-slate-500 font-medium">Price Bracket:</span>
-                                <span class="font-extrabold text-brand-orange text-sm">Approx ₹8L - ₹12L*</span>
-                            </div>
-                        </div>
-
-                        <!-- Card Buttons -->
-                        <div class="mt-auto grid grid-cols-2 gap-2">
-                            <button onclick="openDetailModal('APEX-DRY-5T')" 
-                                    class="py-2.5 px-3 border border-slate-300 hover:border-brand-navy text-slate-700 hover:text-brand-navy text-xs font-bold rounded-lg transition-colors flex items-center justify-center gap-1.5">
-                                <i data-lucide="info" class="w-3.5 h-3.5"></i>
-                                <span>Tech Specs</span>
-                            </button>
-                            <button onclick="openQuoteModal('5-Tier Continuous Circulation Dryer')" 
-                                    class="py-2.5 px-3 bg-brand-orange hover:bg-brand-orangeHover text-white text-xs font-bold rounded-lg shadow-sm transition-colors flex items-center justify-center gap-1.5">
-                                <i data-lucide="send" class="w-3.5 h-3.5"></i>
-                                <span>Get Quote</span>
-                            </button>
                         </div>
                     </div>
-                </div>
 
-                <!-- Machine 4: Medium Turnkey Plant -->
-                <div class="machine-card bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col" data-category="turnkey">
-                    <div class="relative bg-slate-900 h-56 overflow-hidden group">
-                        <img src="https://images.unsplash.com/photo-1581092162384-8987c1d64718?auto=format&fit=crop&w=800&q=80" 
-                             alt="Complete Turnkey Pasta Plant" 
-                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        <span class="absolute top-3 left-3 bg-brand-navy/90 text-white text-xs font-bold px-3 py-1 rounded-md backdrop-blur-sm border border-white/20">
-                            Model: APEX-LINE-250
-                        </span>
-                        <span class="absolute top-3 right-3 bg-brand-orange text-white text-xs font-bold px-2.5 py-1 rounded-md">
-                            Complete Setup
-                        </span>
-                    </div>
-
-                    <div class="p-6 flex-1 flex flex-col">
-                        <div class="flex justify-between items-start mb-2">
-                            <h3 class="text-xl font-bold text-brand-navy font-heading">
-                                Semi-Automatic Turnkey Plant (250 kg/hr)
-                            </h3>
+                    <!-- Cat 3: Ravioli Making -->
+                    <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 hover:shadow-md hover:border-brand-gold transition-all flex flex-col justify-between group cursor-pointer" onclick="openDetailModal('APEX-RAV-80')">
+                        <div class="h-28 rounded-xl bg-slate-50 overflow-hidden mb-3 flex items-center justify-center p-2">
+                            <img src="https://images.unsplash.com/photo-1581092162384-8987c1d64718?auto=format&fit=crop&w=400&q=80" 
+                                 alt="Ravioli Making Machines" 
+                                 class="max-h-full object-contain group-hover:scale-105 transition-transform duration-300">
                         </div>
-                        <p class="text-xs text-slate-500 mb-4 line-clamp-2">
-                            Raw Material Mixer + Conveyor + Extruder + Pre-Dryer (Trabatto) + Multi-Tier Dryer + Storage Silo.
-                        </p>
-
-                        <!-- Specs list -->
-                        <div class="bg-slate-50 rounded-xl p-3 mb-6 space-y-2 text-xs border border-slate-100">
-                            <div class="flex justify-between">
-                                <span class="text-slate-500 font-medium">Output:</span>
-                                <span class="font-bold text-slate-800">250 kg/hr (2 Tons / Day)</span>
+                        <div class="flex items-center justify-between gap-1 pt-1">
+                            <span class="text-xs font-bold text-brand-navy leading-tight group-hover:text-amber-600 transition-colors">
+                                Ravioli Making Machines
+                            </span>
+                            <div class="w-7 h-7 rounded-full bg-brand-gold text-brand-navy flex items-center justify-center flex-shrink-0 group-hover:bg-brand-navy group-hover:text-white transition-colors">
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                             </div>
-                            <div class="flex justify-between">
-                                <span class="text-slate-500 font-medium">Connected Load:</span>
-                                <span class="font-bold text-slate-800">38 kW</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-slate-500 font-medium">Floor Area:</span>
-                                <span class="font-bold text-slate-800">1,800 - 2,500 Sq. Ft</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-slate-500 font-medium">Price Bracket:</span>
-                                <span class="font-extrabold text-brand-orange text-sm">Approx ₹22L - ₹28L*</span>
-                            </div>
-                        </div>
-
-                        <!-- Card Buttons -->
-                        <div class="mt-auto grid grid-cols-2 gap-2">
-                            <button onclick="openDetailModal('APEX-LINE-250')" 
-                                    class="py-2.5 px-3 border border-slate-300 hover:border-brand-navy text-slate-700 hover:text-brand-navy text-xs font-bold rounded-lg transition-colors flex items-center justify-center gap-1.5">
-                                <i data-lucide="info" class="w-3.5 h-3.5"></i>
-                                <span>Tech Specs</span>
-                            </button>
-                            <button onclick="openQuoteModal('Semi-Automatic Turnkey Plant (250 kg/hr)')" 
-                                    class="py-2.5 px-3 bg-brand-orange hover:bg-brand-orangeHover text-white text-xs font-bold rounded-lg shadow-sm transition-colors flex items-center justify-center gap-1.5">
-                                <i data-lucide="send" class="w-3.5 h-3.5"></i>
-                                <span>Get Quote</span>
-                            </button>
                         </div>
                     </div>
-                </div>
 
-                <!-- Machine 5: Industrial Super Plant (50 Lakhs tier) -->
-                <div class="machine-card bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col" data-category="turnkey">
-                    <div class="relative bg-slate-900 h-56 overflow-hidden group">
-                        <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80" 
-                             alt="Full Auto Mega Plant" 
-                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        <span class="absolute top-3 left-3 bg-brand-navy/90 text-white text-xs font-bold px-3 py-1 rounded-md backdrop-blur-sm border border-white/20">
-                            Model: APEX-LINE-1000
-                        </span>
-                        <span class="absolute top-3 right-3 bg-purple-600 text-white text-xs font-bold px-2.5 py-1 rounded-md">
-                            Flagship Enterprise
-                        </span>
-                    </div>
-
-                    <div class="p-6 flex-1 flex flex-col">
-                        <div class="flex justify-between items-start mb-2">
-                            <h3 class="text-xl font-bold text-brand-navy font-heading">
-                                Fully Automatic Continuous Mega Plant
-                            </h3>
+                    <!-- Cat 4: Pasta Drying -->
+                    <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 hover:shadow-md hover:border-brand-gold transition-all flex flex-col justify-between group cursor-pointer" onclick="openDetailModal('APEX-DRY-5T')">
+                        <div class="h-28 rounded-xl bg-slate-50 overflow-hidden mb-3 flex items-center justify-center p-2">
+                            <img src="https://images.unsplash.com/photo-1504917599217-d4dc5ebe6122?auto=format&fit=crop&w=400&q=80" 
+                                 alt="Pasta Drying Machines" 
+                                 class="max-h-full object-contain group-hover:scale-105 transition-transform duration-300">
                         </div>
-                        <p class="text-xs text-slate-500 mb-4 line-clamp-2">
-                            Siemens PLC Touchscreen, zero-human-touch raw material dosing, automated shaker & multi-stage drying tunnel.
-                        </p>
-
-                        <!-- Specs list -->
-                        <div class="bg-slate-50 rounded-xl p-3 mb-6 space-y-2 text-xs border border-slate-100">
-                            <div class="flex justify-between">
-                                <span class="text-slate-500 font-medium">Output:</span>
-                                <span class="font-bold text-slate-800">500 - 1,000 kg/hr</span>
+                        <div class="flex items-center justify-between gap-1 pt-1">
+                            <span class="text-xs font-bold text-brand-navy leading-tight group-hover:text-amber-600 transition-colors">
+                                Pasta Drying Machines
+                            </span>
+                            <div class="w-7 h-7 rounded-full bg-brand-gold text-brand-navy flex items-center justify-center flex-shrink-0 group-hover:bg-brand-navy group-hover:text-white transition-colors">
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                             </div>
-                            <div class="flex justify-between">
-                                <span class="text-slate-500 font-medium">Automation:</span>
-                                <span class="font-bold text-slate-800">Siemens PLC / SCADA</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-slate-500 font-medium">Labour Required:</span>
-                                <span class="font-bold text-emerald-600">Only 2 Operators</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-slate-500 font-medium">Price Bracket:</span>
-                                <span class="font-extrabold text-brand-orange text-sm">Approx ₹42L - ₹50L+*</span>
-                            </div>
-                        </div>
-
-                        <!-- Card Buttons -->
-                        <div class="mt-auto grid grid-cols-2 gap-2">
-                            <button onclick="openDetailModal('APEX-LINE-1000')" 
-                                    class="py-2.5 px-3 border border-slate-300 hover:border-brand-navy text-slate-700 hover:text-brand-navy text-xs font-bold rounded-lg transition-colors flex items-center justify-center gap-1.5">
-                                <i data-lucide="info" class="w-3.5 h-3.5"></i>
-                                <span>Tech Specs</span>
-                            </button>
-                            <button onclick="openQuoteModal('Fully Automatic Continuous Mega Plant (500-1000 kg/hr)')" 
-                                    class="py-2.5 px-3 bg-brand-orange hover:bg-brand-orangeHover text-white text-xs font-bold rounded-lg shadow-sm transition-colors flex items-center justify-center gap-1.5">
-                                <i data-lucide="send" class="w-3.5 h-3.5"></i>
-                                <span>Get Quote</span>
-                            </button>
                         </div>
                     </div>
-                </div>
 
-                <!-- Machine 6: Packaging Unit -->
-                <div class="machine-card bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col" data-category="packaging">
-                    <div class="relative bg-slate-900 h-56 overflow-hidden group">
-                        <img src="https://images.unsplash.com/photo-1587293852726-70cdb56c2866?auto=format&fit=crop&w=800&q=80" 
-                             alt="Multi-Head Weigher Packaging Machine" 
-                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        <span class="absolute top-3 left-3 bg-brand-navy/90 text-white text-xs font-bold px-3 py-1 rounded-md backdrop-blur-sm border border-white/20">
-                            Model: APEX-PACK-10H
-                        </span>
-                        <span class="absolute top-3 right-3 bg-emerald-600 text-white text-xs font-bold px-2.5 py-1 rounded-md">
-                            High Speed
-                        </span>
-                    </div>
-
-                    <div class="p-6 flex-1 flex flex-col">
-                        <div class="flex justify-between items-start mb-2">
-                            <h3 class="text-xl font-bold text-brand-navy font-heading">
-                                10-Head Weigher Pouch Packing Machine
-                            </h3>
+                    <!-- Cat 5: Packaging -->
+                    <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 hover:shadow-md hover:border-brand-gold transition-all flex flex-col justify-between group cursor-pointer" onclick="openDetailModal('APEX-PACK-10H')">
+                        <div class="h-28 rounded-xl bg-slate-50 overflow-hidden mb-3 flex items-center justify-center p-2">
+                            <img src="https://images.unsplash.com/photo-1587293852726-70cdb56c2866?auto=format&fit=crop&w=400&q=80" 
+                                 alt="Packaging Machines" 
+                                 class="max-h-full object-contain group-hover:scale-105 transition-transform duration-300">
                         </div>
-                        <p class="text-xs text-slate-500 mb-4 line-clamp-2">
-                            Computerized combination multi-head weigher with nitrogen flushing for 200g, 500g, 1kg pasta pillow pouches.
-                        </p>
-
-                        <!-- Specs list -->
-                        <div class="bg-slate-50 rounded-xl p-3 mb-6 space-y-2 text-xs border border-slate-100">
-                            <div class="flex justify-between">
-                                <span class="text-slate-500 font-medium">Packing Speed:</span>
-                                <span class="font-bold text-slate-800">45 - 65 Pouches/min</span>
+                        <div class="flex items-center justify-between gap-1 pt-1">
+                            <span class="text-xs font-bold text-brand-navy leading-tight group-hover:text-amber-600 transition-colors">
+                                Packaging Machines
+                            </span>
+                            <div class="w-7 h-7 rounded-full bg-brand-gold text-brand-navy flex items-center justify-center flex-shrink-0 group-hover:bg-brand-navy group-hover:text-white transition-colors">
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                             </div>
-                            <div class="flex justify-between">
-                                <span class="text-slate-500 font-medium">Weighing Range:</span>
-                                <span class="font-bold text-slate-800">50g to 1,000g</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-slate-500 font-medium">Pouch Types:</span>
-                                <span class="font-bold text-slate-800">Center Seal / Gusseted</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-slate-500 font-medium">Price Bracket:</span>
-                                <span class="font-extrabold text-brand-orange text-sm">Approx ₹6.5L - ₹9.5L*</span>
-                            </div>
-                        </div>
-
-                        <!-- Card Buttons -->
-                        <div class="mt-auto grid grid-cols-2 gap-2">
-                            <button onclick="openDetailModal('APEX-PACK-10H')" 
-                                    class="py-2.5 px-3 border border-slate-300 hover:border-brand-navy text-slate-700 hover:text-brand-navy text-xs font-bold rounded-lg transition-colors flex items-center justify-center gap-1.5">
-                                <i data-lucide="info" class="w-3.5 h-3.5"></i>
-                                <span>Tech Specs</span>
-                            </button>
-                            <button onclick="openQuoteModal('10-Head Weigher Pouch Packing Machine')" 
-                                    class="py-2.5 px-3 bg-brand-orange hover:bg-brand-orangeHover text-white text-xs font-bold rounded-lg shadow-sm transition-colors flex items-center justify-center gap-1.5">
-                                <i data-lucide="send" class="w-3.5 h-3.5"></i>
-                                <span>Get Quote</span>
-                            </button>
                         </div>
                     </div>
+
                 </div>
 
             </div>
-
-            <!-- Custom Requirement Callout -->
-            <div class="mt-14 bg-gradient-to-r from-brand-navy to-brand-dark rounded-2xl p-8 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl border border-white/10">
-                <div class="space-y-2 text-center md:text-left">
-                    <h3 class="text-xl sm:text-2xl font-bold font-heading">
-                        Need A Custom Capacity Or Special Shaped Pasta Die?
-                    </h3>
-                    <p class="text-slate-300 text-sm max-w-xl">
-                        Hum custom dies aur specific factory layout ke hisaab se machine dimension customize karke dete hain. Direct engineer se baat karke CAD layout banwayein.
-                    </p>
-                </div>
-                <div class="flex-shrink-0">
-                    <a href="https://wa.me/919876543210?text=Hello%2C%20I%20need%20custom%20specification%20for%20pasta%20machine." 
-                       target="_blank"
-                       class="px-6 py-3.5 bg-brand-orange hover:bg-brand-orangeHover text-white font-bold rounded-xl shadow-lg transition-all flex items-center gap-2">
-                        <i data-lucide="phone-call" class="w-4 h-4"></i>
-                        <span>Speak With Design Engineer</span>
-                    </a>
-                </div>
-            </div>
-
         </div>
     </section>
 
-    <!-- INTERACTIVE PLANT CAPACITY ESTIMATOR (ZOOM DEMO SHOWSTOPPER) -->
-    <section id="calculator" class="py-20 bg-white">
+    <!-- 5. TRUST ICONS STRIP (Exact from UI mockup) -->
+    <section class="py-6 bg-white border-y border-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-gradient-to-br from-slate-900 via-brand-navy to-slate-900 rounded-3xl p-8 sm:p-12 text-white shadow-2xl border border-white/10 relative overflow-hidden">
-                <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-brand-orange/15 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 text-center">
+                
+                <div class="flex items-center justify-center gap-2.5">
+                    <div class="w-8 h-8 rounded-full bg-amber-50 text-brand-gold flex items-center justify-center flex-shrink-0">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-brand-navy"></i>
+                    </div>
+                    <span class="text-xs font-bold text-slate-800">Premium Quality Machines</span>
+                </div>
 
-                <div class="max-w-3xl mx-auto text-center mb-10">
-                    <span class="text-brand-orange text-xs font-bold uppercase tracking-widest bg-brand-orange/10 px-3.5 py-1.5 rounded-full border border-brand-orange/20">
-                        Interactive B2B Tool
-                    </span>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold mt-3 font-heading">
-                        Plant Capacity & Factory Space Estimator
+                <div class="flex items-center justify-center gap-2.5">
+                    <div class="w-8 h-8 rounded-full bg-amber-50 text-brand-gold flex items-center justify-center flex-shrink-0">
+                        <i data-lucide="settings" class="w-4 h-4 text-brand-navy"></i>
+                    </div>
+                    <span class="text-xs font-bold text-slate-800">Custom Solutions Available</span>
+                </div>
+
+                <div class="flex items-center justify-center gap-2.5">
+                    <div class="w-8 h-8 rounded-full bg-amber-50 text-brand-gold flex items-center justify-center flex-shrink-0">
+                        <i data-lucide="headphones" class="w-4 h-4 text-brand-navy"></i>
+                    </div>
+                    <span class="text-xs font-bold text-slate-800">24/7 Technical Support</span>
+                </div>
+
+                <div class="flex items-center justify-center gap-2.5">
+                    <div class="w-8 h-8 rounded-full bg-amber-50 text-brand-gold flex items-center justify-center flex-shrink-0">
+                        <i data-lucide="globe" class="w-4 h-4 text-brand-navy"></i>
+                    </div>
+                    <span class="text-xs font-bold text-slate-800">Worldwide Shipping</span>
+                </div>
+
+                <div class="flex items-center justify-center gap-2.5 col-span-2 sm:col-span-1">
+                    <div class="w-8 h-8 rounded-full bg-amber-50 text-brand-gold flex items-center justify-center flex-shrink-0">
+                        <i data-lucide="handshake" class="w-4 h-4 text-brand-navy"></i>
+                    </div>
+                    <span class="text-xs font-bold text-slate-800">Easy Order Process</span>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. FEATURED MACHINES SECTION (Curved Dark Navy Container) -->
+    <section id="featured" class="px-2 sm:px-4 lg:px-6 py-12">
+        <div class="max-w-7xl mx-auto bg-brand-navy rounded-3xl lg:rounded-[2.5rem] p-6 sm:p-10 lg:p-12 text-white shadow-2xl relative overflow-hidden">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                
+                <!-- Left Title & CTA Block -->
+                <div class="lg:col-span-3 space-y-4">
+                    <div class="h-1 w-10 bg-brand-gold rounded-full"></div>
+                    <h2 class="text-3xl sm:text-4xl font-black font-heading leading-tight">
+                        Featured <br>
+                        <span class="text-brand-gold">Machines</span>
                     </h2>
-                    <p class="text-slate-300 text-sm sm:text-base mt-2">
-                        Select your targeted daily output to calculate recommended machine size, required shed area, power load, and approximate budget.
+                    <p class="text-xs sm:text-sm text-slate-300">
+                        Built for efficiency. Designed for growth.
+                    </p>
+                    <div class="pt-2">
+                        <button onclick="openQuoteModal('Featured Machines Inquiry')" 
+                                class="inline-flex items-center gap-2 bg-brand-gold hover:bg-brand-goldHover text-brand-navy font-black text-xs px-6 py-3 rounded-full shadow-lg transition-all">
+                            <span>Request a Quote</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right 3 Product Cards -->
+                <div class="lg:col-span-9 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    
+                    <!-- Card 1: Industrial Pasta Extruder -->
+                    <div class="bg-white text-slate-800 rounded-2xl p-5 shadow-lg flex flex-col justify-between hover:translate-y-[-4px] transition-transform">
+                        <div>
+                            <div class="h-44 rounded-xl bg-slate-100 overflow-hidden mb-4 p-2 flex items-center justify-center">
+                                <img src="https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=600&q=80" 
+                                     alt="Industrial Pasta Extruder" 
+                                     class="max-h-full object-contain">
+                            </div>
+                            <h3 class="text-base font-bold text-brand-navy font-heading mb-1">
+                                Industrial Pasta Extruder
+                            </h3>
+                            <p class="text-[11px] text-slate-500 mb-3">
+                                High Capacity • Fully Automatic
+                            </p>
+                        </div>
+                        <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+                            <div>
+                                <span class="text-sm font-black text-brand-navy">₹5,00,000</span>
+                                <span class="text-[10px] text-slate-500 font-bold block">+ GST</span>
+                            </div>
+                            <button onclick="openDetailModal('APEX-EXT-120')" 
+                                    class="text-xs font-bold text-brand-navy hover:text-brand-gold border border-slate-300 hover:border-brand-gold px-3.5 py-1.5 rounded-full transition-colors flex items-center gap-1">
+                                <span>Get Details</span>
+                                <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Pasta Drying Chamber -->
+                    <div class="bg-white text-slate-800 rounded-2xl p-5 shadow-lg flex flex-col justify-between hover:translate-y-[-4px] transition-transform">
+                        <div>
+                            <div class="h-44 rounded-xl bg-slate-100 overflow-hidden mb-4 p-2 flex items-center justify-center">
+                                <img src="https://images.unsplash.com/photo-1504917599217-d4dc5ebe6122?auto=format&fit=crop&w=600&q=80" 
+                                     alt="Pasta Drying Chamber" 
+                                     class="max-h-full object-contain">
+                            </div>
+                            <h3 class="text-base font-bold text-brand-navy font-heading mb-1">
+                                Pasta Drying Chamber
+                            </h3>
+                            <p class="text-[11px] text-slate-500 mb-3">
+                                Energy Efficient • Large Capacity
+                            </p>
+                        </div>
+                        <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+                            <div>
+                                <span class="text-sm font-black text-brand-navy">₹7,50,000</span>
+                                <span class="text-[10px] text-slate-500 font-bold block">+ GST</span>
+                            </div>
+                            <button onclick="openDetailModal('APEX-DRY-5T')" 
+                                    class="text-xs font-bold text-brand-navy hover:text-brand-gold border border-slate-300 hover:border-brand-gold px-3.5 py-1.5 rounded-full transition-colors flex items-center gap-1">
+                                <span>Get Details</span>
+                                <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Automatic Packaging Machine -->
+                    <div class="bg-white text-slate-800 rounded-2xl p-5 shadow-lg flex flex-col justify-between hover:translate-y-[-4px] transition-transform">
+                        <div>
+                            <div class="h-44 rounded-xl bg-slate-100 overflow-hidden mb-4 p-2 flex items-center justify-center">
+                                <img src="https://images.unsplash.com/photo-1587293852726-70cdb56c2866?auto=format&fit=crop&w=600&q=80" 
+                                     alt="Automatic Packaging Machine" 
+                                     class="max-h-full object-contain">
+                            </div>
+                            <h3 class="text-base font-bold text-brand-navy font-heading mb-1">
+                                Automatic Packaging Machine
+                            </h3>
+                            <p class="text-[11px] text-slate-500 mb-3">
+                                Fast • Reliable • Smart Control
+                            </p>
+                        </div>
+                        <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+                            <div>
+                                <span class="text-sm font-black text-brand-navy">₹6,80,000</span>
+                                <span class="text-[10px] text-slate-500 font-bold block">+ GST</span>
+                            </div>
+                            <button onclick="openDetailModal('APEX-PACK-10H')" 
+                                    class="text-xs font-bold text-brand-navy hover:text-brand-gold border border-slate-300 hover:border-brand-gold px-3.5 py-1.5 rounded-full transition-colors flex items-center gap-1">
+                                <span>Get Details</span>
+                                <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. PLANT CAPACITY & SPACE ESTIMATOR (Interactive Tool) -->
+    <section id="calculator" class="py-14 bg-white border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-br from-brand-navy via-brand-navyLight to-brand-navy rounded-3xl p-8 sm:p-12 text-white shadow-xl relative overflow-hidden">
+                
+                <div class="max-w-3xl mx-auto text-center mb-10">
+                    <span class="text-brand-gold text-xs font-bold uppercase tracking-widest bg-brand-gold/10 px-3.5 py-1.5 rounded-full border border-brand-gold/20">
+                        Interactive Machinery Sizing Tool
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-black mt-3 font-heading">
+                        Calculate Plant Capacity & Factory Space
+                    </h2>
+                    <p class="text-slate-300 text-xs sm:text-sm mt-2">
+                        Adjust target hourly production to see recommended machine model, required factory shed area, and estimated connected electric load.
                     </p>
                 </div>
 
-                <!-- Calculator Container -->
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center max-w-5xl mx-auto">
-                    <!-- Slider & Options -->
+                    <!-- Slider Left -->
                     <div class="lg:col-span-7 space-y-6">
                         <div>
                             <div class="flex justify-between items-center mb-2">
-                                <label class="text-sm font-semibold text-slate-200">Desired Hourly Output:</label>
-                                <span id="capacityValueDisplay" class="text-2xl font-black text-brand-orange font-heading">250 kg / hr</span>
+                                <label class="text-xs sm:text-sm font-semibold text-slate-200">Hourly Output Capacity:</label>
+                                <span id="capacityValueDisplay" class="text-2xl font-black text-brand-gold font-heading">250 kg / hr</span>
                             </div>
                             <input type="range" id="capacitySlider" min="100" max="1000" step="50" value="250" 
-                                   class="w-full h-3 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-brand-orange">
+                                   class="w-full h-3 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-brand-gold">
                             <div class="flex justify-between text-[11px] text-slate-400 mt-1">
                                 <span>100 kg/hr (Startup)</span>
                                 <span>500 kg/hr (Commercial)</span>
-                                <span>1,000 kg/hr (Mega)</span>
+                                <span>1,000 kg/hr (Turnkey Mega)</span>
                             </div>
                         </div>
 
-                        <!-- Shift Hours Selection -->
+                        <!-- Shift Selector -->
                         <div>
-                            <label class="text-sm font-semibold text-slate-200 block mb-2">Daily Production Shift:</label>
+                            <label class="text-xs sm:text-sm font-semibold text-slate-200 block mb-2">Production Shifts Per Day:</label>
                             <div class="grid grid-cols-3 gap-3">
-                                <button type="button" class="shift-btn active py-2.5 px-3 rounded-lg text-xs font-bold bg-brand-orange text-white text-center transition-all" data-shift="8">
-                                    8 Hours (Single Shift)
+                                <button type="button" class="shift-btn active py-2.5 px-3 rounded-full text-xs font-bold bg-brand-gold text-brand-navy text-center transition-all" data-shift="8">
+                                    8 Hours (1 Shift)
                                 </button>
-                                <button type="button" class="shift-btn py-2.5 px-3 rounded-lg text-xs font-bold bg-white/10 text-slate-300 hover:bg-white/20 text-center transition-all" data-shift="16">
+                                <button type="button" class="shift-btn py-2.5 px-3 rounded-full text-xs font-bold bg-white/10 text-slate-300 hover:bg-white/20 text-center transition-all" data-shift="16">
                                     16 Hours (2 Shifts)
                                 </button>
-                                <button type="button" class="shift-btn py-2.5 px-3 rounded-lg text-xs font-bold bg-white/10 text-slate-300 hover:bg-white/20 text-center transition-all" data-shift="24">
+                                <button type="button" class="shift-btn py-2.5 px-3 rounded-full text-xs font-bold bg-white/10 text-slate-300 hover:bg-white/20 text-center transition-all" data-shift="24">
                                     24 Hours (Continuous)
                                 </button>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Output Estimation Box -->
-                    <div class="lg:col-span-5 bg-white/5 border border-white/15 rounded-2xl p-6 backdrop-blur-md space-y-4">
-                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 border-b border-white/10 pb-2">
-                            Estimated Setup Requirements
-                        </h4>
-
-                        <div class="space-y-3">
-                            <div class="flex justify-between items-center">
-                                <span class="text-xs text-slate-300">Daily Finished Output:</span>
-                                <span id="calcDailyOutput" class="text-base font-bold text-white">2.0 Tons / Day</span>
-                            </div>
-                            <div class="flex justify-between items-center">
-                                <span class="text-xs text-slate-300">Recommended Model:</span>
-                                <span id="calcModel" class="text-sm font-bold text-brand-orange">APEX-LINE-250</span>
-                            </div>
-                            <div class="flex justify-between items-center">
-                                <span class="text-xs text-slate-300">Min. Factory Shed:</span>
-                                <span id="calcArea" class="text-sm font-bold text-white">1,800 - 2,200 Sq. Ft</span>
-                            </div>
-                            <div class="flex justify-between items-center">
-                                <span class="text-xs text-slate-300">Estimated Power Load:</span>
-                                <span id="calcPower" class="text-sm font-bold text-white">35 - 45 HP (3-Phase)</span>
-                            </div>
-                            <div class="flex justify-between items-center pt-2 border-t border-white/10">
-                                <span class="text-xs text-slate-300">Estimated Plant Range:</span>
-                                <span id="calcPrice" class="text-lg font-black text-emerald-400 font-heading">₹22L - ₹28L*</span>
-                            </div>
+                    <!-- Output Box Right -->
+                    <div class="lg:col-span-5 bg-white/10 border border-white/15 rounded-2xl p-6 backdrop-blur-md space-y-3">
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="text-slate-300">Daily Output:</span>
+                            <span id="calcDailyOutput" class="font-bold text-white text-sm">2.0 Tons / Day</span>
+                        </div>
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="text-slate-300">Recommended Model:</span>
+                            <span id="calcModel" class="font-bold text-brand-gold text-sm">PastaPro Extruder 250</span>
+                        </div>
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="text-slate-300">Factory Space Required:</span>
+                            <span id="calcArea" class="font-bold text-white text-sm">1,800 - 2,500 Sq. Ft</span>
+                        </div>
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="text-slate-300">Power Connection:</span>
+                            <span id="calcPower" class="font-bold text-white text-sm">35 - 45 HP (3-Phase)</span>
+                        </div>
+                        <div class="flex justify-between items-center text-xs pt-2 border-t border-white/10">
+                            <span class="text-slate-300">Price Bracket:</span>
+                            <span id="calcPrice" class="font-black text-brand-gold text-base font-heading">₹22L - ₹28L + GST</span>
                         </div>
 
-                        <button id="calcQuoteBtn" class="w-full mt-4 py-3 bg-brand-orange hover:bg-brand-orangeHover text-white text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 shadow-lg">
+                        <button id="calcQuoteBtn" class="w-full mt-3 py-3 bg-brand-gold hover:bg-brand-goldHover text-brand-navy text-xs font-black rounded-full transition-all flex items-center justify-center gap-1.5 shadow-md">
                             <i data-lucide="clipboard-check" class="w-4 h-4"></i>
-                            <span>Get Quotation For This Setup</span>
+                            <span>Get Quotation for this Configuration</span>
                         </button>
                     </div>
                 </div>
@@ -850,276 +640,62 @@
         </div>
     </section>
 
-    <!-- SUPPORTED PASTA SHAPES (DIES SHOWCASE) -->
-    <section id="shapes" class="py-20 bg-slate-50 border-t border-slate-200">
+    <!-- 8. REQUEST A QUOTE (RFQ) / CONTACT FORM -->
+    <section id="contact" class="py-16 bg-slate-50 border-t border-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-14">
-                <span class="text-brand-orange text-xs sm:text-sm font-bold uppercase tracking-widest bg-orange-100 px-3 py-1 rounded-full">
-                    Versatile Product Formats
-                </span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy mt-3 font-heading">
-                    Single Machine. 15+ Pasta & Macaroni Shapes.
-                </h2>
-                <p class="text-slate-600 mt-3 text-base">
-                    ApexMach extrusion barrels feature quick-release precision bronze dies with Teflon inserts for a smooth, translucent Italian-grade finish.
-                </p>
-            </div>
-
-            <!-- Shapes Grid -->
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-                <!-- Shape 1 -->
-                <div class="bg-white p-5 rounded-2xl border border-slate-200 text-center hover:border-brand-orange hover:shadow-md transition-all group">
-                    <div class="w-16 h-16 mx-auto mb-3 bg-amber-50 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
-                        <i data-lucide="cylinder" class="w-8 h-8 text-amber-600"></i>
-                    </div>
-                    <h4 class="font-bold text-slate-900 text-sm">Penne Rigate</h4>
-                    <span class="text-[11px] text-slate-500">Ribbed Tubular</span>
-                </div>
-
-                <!-- Shape 2 -->
-                <div class="bg-white p-5 rounded-2xl border border-slate-200 text-center hover:border-brand-orange hover:shadow-md transition-all group">
-                    <div class="w-16 h-16 mx-auto mb-3 bg-amber-50 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
-                        <i data-lucide="disc" class="w-8 h-8 text-amber-600"></i>
-                    </div>
-                    <h4 class="font-bold text-slate-900 text-sm">Elbow Macaroni</h4>
-                    <span class="text-[11px] text-slate-500">Curved Short Cut</span>
-                </div>
-
-                <!-- Shape 3 -->
-                <div class="bg-white p-5 rounded-2xl border border-slate-200 text-center hover:border-brand-orange hover:shadow-md transition-all group">
-                    <div class="w-16 h-16 mx-auto mb-3 bg-amber-50 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
-                        <i data-lucide="spiral" class="w-8 h-8 text-amber-600"></i>
-                    </div>
-                    <h4 class="font-bold text-slate-900 text-sm">Fusilli / Spiral</h4>
-                    <span class="text-[11px] text-slate-500">3-Blade Rotini</span>
-                </div>
-
-                <!-- Shape 4 -->
-                <div class="bg-white p-5 rounded-2xl border border-slate-200 text-center hover:border-brand-orange hover:shadow-md transition-all group">
-                    <div class="w-16 h-16 mx-auto mb-3 bg-amber-50 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
-                        <i data-lucide="circle-dot" class="w-8 h-8 text-amber-600"></i>
-                    </div>
-                    <h4 class="font-bold text-slate-900 text-sm">Conchiglie</h4>
-                    <span class="text-[11px] text-slate-500">Sea Shells</span>
-                </div>
-
-                <!-- Shape 5 -->
-                <div class="bg-white p-5 rounded-2xl border border-slate-200 text-center hover:border-brand-orange hover:shadow-md transition-all group">
-                    <div class="w-16 h-16 mx-auto mb-3 bg-amber-50 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
-                        <i data-lucide="align-justify" class="w-8 h-8 text-amber-600"></i>
-                    </div>
-                    <h4 class="font-bold text-slate-900 text-sm">Vermicelli / Seviyan</h4>
-                    <span class="text-[11px] text-slate-500">Fine Extrusion</span>
-                </div>
-
-                <!-- Shape 6 -->
-                <div class="bg-white p-5 rounded-2xl border border-slate-200 text-center hover:border-brand-orange hover:shadow-md transition-all group">
-                    <div class="w-16 h-16 mx-auto mb-3 bg-amber-50 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
-                        <i data-lucide="sparkles" class="w-8 h-8 text-amber-600"></i>
-                    </div>
-                    <h4 class="font-bold text-slate-900 text-sm">Custom 3D Shapes</h4>
-                    <span class="text-[11px] text-slate-500">Alphabets & Stars</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- WHY CHOOSE APEXMACH (ENGINEERING & TRUST FACTOR) -->
-    <section id="why-us" class="py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                
-                <div class="lg:col-span-5 space-y-6">
-                    <span class="text-brand-orange text-xs sm:text-sm font-bold uppercase tracking-widest bg-orange-100 px-3 py-1 rounded-full">
-                        Built for 24/7 Duty
-                    </span>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy font-heading leading-tight">
-                        Why India's Leading Food Brands Rely On Our Plants
-                    </h2>
-                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
-                        Food manufacturing me sabse bada risk breakdown aur uneven drying ka hota hai. ApexMach machinery ko high-tensile alloy gearboxes aur automated moisture expulsion logic ke saath design kiya gaya hai.
-                    </p>
-
-                    <div class="space-y-4">
-                        <div class="flex items-start gap-4">
-                            <div class="w-10 h-10 rounded-xl bg-orange-50 text-brand-orange flex items-center justify-center flex-shrink-0 mt-1">
-                                <i data-lucide="wrench" class="w-5 h-5"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-brand-navy text-base">On-Site Commissioning & Operator Training</h4>
-                                <p class="text-xs text-slate-500 mt-0.5">Hamare senior technicians aapki factory aakar plant install karenge aur aapke staff ko recipe & machine handling train karenge.</p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-start gap-4">
-                            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center flex-shrink-0 mt-1">
-                                <i data-lucide="shield-alert" class="w-5 h-5"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-brand-navy text-base">Food Safety SS-304/316 Certification</h4>
-                                <p class="text-xs text-slate-500 mt-0.5">All contact parts comply with FSSAI and international hygiene standards for long life and contamination-free food processing.</p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-start gap-4">
-                            <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center flex-shrink-0 mt-1">
-                                <i data-lucide="package-check" class="w-5 h-5"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-brand-navy text-base">Guaranteed Spare Parts Availability</h4>
-                                <p class="text-xs text-slate-500 mt-0.5">Screws, barrels, heating bands, aur dies 24 to 48 ghante me pan-India dispatch kiye jaate hain.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="lg:col-span-7">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div class="p-6 bg-slate-50 rounded-2xl border border-slate-200">
-                            <i data-lucide="cpu" class="w-8 h-8 text-brand-orange mb-3"></i>
-                            <h4 class="font-bold text-brand-navy text-lg mb-1">Siemens / Delta Automation</h4>
-                            <p class="text-xs text-slate-600">Programmable logic controllers ensure precise heating, extrusion pressure, and cutter frequency with digital touchscreens.</p>
-                        </div>
-                        <div class="p-6 bg-slate-50 rounded-2xl border border-slate-200">
-                            <i data-lucide="zap" class="w-8 h-8 text-amber-500 mb-3"></i>
-                            <h4 class="font-bold text-brand-navy text-lg mb-1">30% Energy Savings</h4>
-                            <p class="text-xs text-slate-600">Optimized air-recirculation ducting reduces thermal heat loss in the multi-tier dryer, cutting power bills significantly.</p>
-                        </div>
-                        <div class="p-6 bg-slate-50 rounded-2xl border border-slate-200">
-                            <i data-lucide="scale" class="w-8 h-8 text-emerald-600 mb-3"></i>
-                            <h4 class="font-bold text-brand-navy text-lg mb-1">Vacuum Degassing Chamber</h4>
-                            <p class="text-xs text-slate-600">Extracts microscopic air bubbles before extrusion, giving pasta that crystal-clear golden color and zero breakage during boiling.</p>
-                        </div>
-                        <div class="p-6 bg-slate-50 rounded-2xl border border-slate-200">
-                            <i data-lucide="map" class="w-8 h-8 text-indigo-600 mb-3"></i>
-                            <h4 class="font-bold text-brand-navy text-lg mb-1">Custom Factory Layout (CAD)</h4>
-                            <p class="text-xs text-slate-600">We provide free architectural machinery layouts to ensure efficient raw material intake, drying space, and packaging flow.</p>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- FREQUENTLY ASKED QUESTIONS (B2B BUYER OBJECTIONS) -->
-    <section class="py-20 bg-slate-100 border-t border-slate-200">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-12">
-                <span class="text-brand-orange text-xs sm:text-sm font-bold uppercase tracking-widest bg-orange-100 px-3 py-1 rounded-full">
-                    Buyer FAQ
-                </span>
-                <h2 class="text-3xl font-extrabold text-brand-navy mt-3 font-heading">
-                    Frequently Asked Questions Before Ordering
-                </h2>
-            </div>
-
-            <div class="space-y-4" id="faqAccordion">
-                <!-- Q1 -->
-                <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
-                    <button class="faq-btn w-full px-6 py-4 text-left font-bold text-brand-navy flex justify-between items-center text-sm sm:text-base hover:text-brand-orange transition-colors">
-                        <span>Pasta plant ke liye kitna space aur bijli (Power) chahiye hoti hai?</span>
-                        <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform"></i>
-                    </button>
-                    <div class="faq-content hidden px-6 pb-4 text-xs sm:text-sm text-slate-600 border-t border-slate-100 pt-3">
-                        Ek standard 200–250 kg/hr semi-automatic plant ke liye lagbhag <strong>1,800 se 2,200 sq.ft</strong> ka shed chahiye hota hai (including drying area and packaging). Power connection <strong>35 HP se 45 HP (3-Phase)</strong> required hota hai. Hamari team order finalize hone par free factory layout plan provide karti hai.
-                    </div>
-                </div>
-
-                <!-- Q2 -->
-                <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
-                    <button class="faq-btn w-full px-6 py-4 text-left font-bold text-brand-navy flex justify-between items-center text-sm sm:text-base hover:text-brand-orange transition-colors">
-                        <span>Kya aap on-site installation aur operator training provide karte hain?</span>
-                        <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform"></i>
-                    </button>
-                    <div class="faq-content hidden px-6 pb-4 text-xs sm:text-sm text-slate-600 border-t border-slate-100 pt-3">
-                        Haan, bilkul! Machine factory dispatch hone ke baad hamare certified service engineers aapki site par aate hain. Wo plant ka full trial run lete hain, dough mixing ratio sikhate hain, aur aapke operators ko machine operation aur maintenance ki poori practical training dete hain.
-                    </div>
-                </div>
-
-                <!-- Q3 -->
-                <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
-                    <button class="faq-btn w-full px-6 py-4 text-left font-bold text-brand-navy flex justify-between items-center text-sm sm:text-base hover:text-brand-orange transition-colors">
-                        <span>Machine delivery time aur payment terms kya hote hain?</span>
-                        <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform"></i>
-                    </button>
-                    <div class="faq-content hidden px-6 pb-4 text-xs sm:text-sm text-slate-600 border-t border-slate-100 pt-3">
-                        Standard standalone machines 2 se 3 weeks me dispatch ho jaati hain. Custom turnkey plants ke liye 4 se 6 weeks lagte hain. Standard payment term: 30% advance with purchase order, 60% before factory dispatch (after pre-dispatch inspection), aur 10% after successful site installation.
-                    </div>
-                </div>
-
-                <!-- Q4 -->
-                <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
-                    <button class="faq-btn w-full px-6 py-4 text-left font-bold text-brand-navy flex justify-between items-center text-sm sm:text-base hover:text-brand-orange transition-colors">
-                        <span>Kya hum alag-alag shapes (Penne, Macaroni, Fusilli) ek hi machine se bana sakte hain?</span>
-                        <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform"></i>
-                    </button>
-                    <div class="faq-content hidden px-6 pb-4 text-xs sm:text-sm text-slate-600 border-t border-slate-100 pt-3">
-                        Haan! Extruder head me quick-release mechanism hota hai. Aap sirf 10 minute me die change karke Macaroni se Penne ya Fusilli par switch kar sakte hain. Hum har plant ke saath 3 standard dies free dete hain.
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- REQUEST FOR QUOTATION (RFQ) / CONTACT FORM -->
-    <section id="contact" class="py-20 bg-brand-navy text-white relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
                 
                 <!-- Contact Info Left -->
                 <div class="lg:col-span-5 space-y-6">
-                    <span class="text-brand-orange text-xs sm:text-sm font-bold uppercase tracking-widest bg-brand-orange/15 px-3 py-1 rounded-full border border-brand-orange/20">
-                        Direct Factory Inquiry
-                    </span>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold font-heading">
-                        Order Your Custom Pasta Plant Today
+                    <div class="h-1 w-10 bg-brand-gold rounded-full"></div>
+                    <h2 class="text-3xl font-extrabold text-brand-navy font-heading">
+                        Order Your Custom Pasta Machine
                     </h2>
-                    <p class="text-slate-300 text-sm leading-relaxed">
-                        Apne business plan aur required capacity ke baare me hume batayein. Hamare industrial engineers aapko 2 ghante ke andar quotation, machine layout aur projected ROI share karenge.
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Commercial pasta plant setup ke liye direct factory engineers se contact karein. Hum 2 ghante ke andar detailed quote, layout drawings aur video demo share karte hain.
                     </p>
 
-                    <div class="space-y-4 pt-4">
-                        <div class="flex items-center gap-4">
-                            <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center text-brand-orange">
-                                <i data-lucide="phone" class="w-5 h-5"></i>
+                    <div class="space-y-4 pt-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-amber-100 text-brand-navy flex items-center justify-center font-bold">
+                                <i data-lucide="phone" class="w-5 h-5 text-brand-gold"></i>
                             </div>
                             <div>
-                                <span class="text-xs text-slate-400 block">Call / WhatsApp Sales Desk</span>
-                                <a href="tel:+919876543210" class="text-base font-bold text-white hover:text-brand-orange">+91 98765 43210</a>
+                                <span class="text-[11px] text-slate-500 uppercase font-bold block">Sales Hotline</span>
+                                <a href="tel:+919876543210" class="text-sm font-bold text-brand-navy hover:text-brand-gold">+91 98765 43210</a>
                             </div>
                         </div>
 
-                        <div class="flex items-center gap-4">
-                            <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center text-brand-orange">
-                                <i data-lucide="mail" class="w-5 h-5"></i>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-amber-100 text-brand-navy flex items-center justify-center font-bold">
+                                <i data-lucide="mail" class="w-5 h-5 text-brand-gold"></i>
                             </div>
                             <div>
-                                <span class="text-xs text-slate-400 block">Official RFQ Email</span>
-                                <a href="mailto:sales@apexmach.com" class="text-base font-bold text-white hover:text-brand-orange">sales@apexmach.com</a>
+                                <span class="text-[11px] text-slate-500 uppercase font-bold block">Official Inquiries</span>
+                                <a href="mailto:sales@pastapro.in" class="text-sm font-bold text-brand-navy hover:text-brand-gold">sales@pastapro.in</a>
                             </div>
                         </div>
 
-                        <div class="flex items-center gap-4">
-                            <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center text-brand-orange">
-                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-amber-100 text-brand-navy flex items-center justify-center font-bold">
+                                <i data-lucide="map-pin" class="w-5 h-5 text-brand-gold"></i>
                             </div>
                             <div>
-                                <span class="text-xs text-slate-400 block">Manufacturing Plant Address</span>
-                                <span class="text-sm font-medium text-slate-200">Plot No. 42-45, Phase-2 Industrial Area, New Delhi / NCR, India</span>
+                                <span class="text-[11px] text-slate-500 uppercase font-bold block">Factory & Works</span>
+                                <span class="text-xs font-semibold text-slate-800">Phase-2 Industrial Area, New Delhi, India</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Direct WhatsApp Card -->
-                    <div class="p-5 rounded-2xl bg-emerald-950/60 border border-emerald-500/30 flex items-center justify-between gap-4">
+                    <!-- Direct WhatsApp Box -->
+                    <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-between gap-3">
                         <div>
-                            <span class="text-xs font-bold text-emerald-400 uppercase tracking-wide block">Fastest Response</span>
-                            <span class="text-sm font-semibold text-white">Chat directly with Chief Plant Consultant</span>
+                            <span class="text-xs font-bold text-emerald-800 block">Instant WhatsApp Support</span>
+                            <span class="text-[11px] text-emerald-600">Chat directly with senior machinery consultant</span>
                         </div>
-                        <a href="https://wa.me/919876543210?text=Hello%2C%20I%20am%20looking%20for%20Pasta%20Making%20Machinery%20pricing." 
+                        <a href="https://wa.me/919876543210?text=Hello%20PastaPro%2C%20I%20am%20interested%20in%20Pasta%20Making%20Machines." 
                            target="_blank"
-                           class="flex-shrink-0 bg-emerald-600 hover:bg-emerald-500 text-white font-bold p-3 rounded-xl transition-all shadow-md">
+                           class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold p-3 rounded-full shadow transition-all">
                             <i data-lucide="message-circle" class="w-5 h-5"></i>
                         </a>
                     </div>
@@ -1127,77 +703,69 @@
 
                 <!-- RFQ Form Right -->
                 <div class="lg:col-span-7">
-                    <div class="bg-white text-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl">
-                        <h3 class="text-2xl font-bold font-heading text-brand-navy mb-2">
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-slate-200">
+                        <h3 class="text-xl font-bold font-heading text-brand-navy mb-1">
                             Request Commercial Quotation
                         </h3>
                         <p class="text-xs text-slate-500 mb-6">
-                            Fill this quick form to receive detailed technical specifications, pricing, and video links.
+                            Fill your details below to receive product specifications, CAD drawings and pricing.
                         </p>
 
                         <form id="rfqForm" class="space-y-4">
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
-                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Your Full Name *</label>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Full Name *</label>
                                     <input type="text" id="rfqName" required placeholder="e.g. Rahul Sharma"
-                                           class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-orange focus:border-brand-orange text-sm outline-none transition-all">
+                                           class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-gold focus:border-brand-gold text-xs outline-none">
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Phone / WhatsApp Number *</label>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">WhatsApp / Phone Number *</label>
                                     <input type="tel" id="rfqPhone" required placeholder="+91 98765 00000"
-                                           class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-orange focus:border-brand-orange text-sm outline-none transition-all">
+                                           class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-gold focus:border-brand-gold text-xs outline-none">
                                 </div>
                             </div>
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
-                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Your City / State *</label>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">City / State *</label>
                                     <input type="text" id="rfqCity" required placeholder="e.g. Ahmedabad, Gujarat"
-                                           class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-orange focus:border-brand-orange text-sm outline-none transition-all">
+                                           class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-gold focus:border-brand-gold text-xs outline-none">
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Target Production Capacity</label>
-                                    <select id="rfqCapacity" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-orange focus:border-brand-orange text-sm outline-none transition-all bg-white">
-                                        <option value="100-150 kg/hr (Startup ~₹5-8 Lakhs)">100 - 150 kg/hr (Startup ~₹5L - ₹8L)</option>
-                                        <option value="250-350 kg/hr (Commercial ~₹12-25 Lakhs)" selected>250 - 350 kg/hr (Commercial ~₹12L - ₹25L)</option>
-                                        <option value="500-1000 kg/hr (Turnkey Mega Plant ~₹40-50 Lakhs+)">500 - 1,000 kg/hr (Turnkey Mega Plant ~₹40L - ₹50L+)</option>
-                                        <option value="Only Dryer / Only Packaging Unit">Only Dryer / Packaging Unit</option>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Machine of Interest</label>
+                                    <select id="rfqCapacity" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-gold focus:border-brand-gold text-xs outline-none bg-white">
+                                        <option value="Industrial Pasta Extruder (₹5,00,000 + GST)">Industrial Pasta Extruder (₹5,00,000 + GST)</option>
+                                        <option value="Pasta Drying Chamber (₹7,50,000 + GST)">Pasta Drying Chamber (₹7,50,000 + GST)</option>
+                                        <option value="Automatic Packaging Machine (₹6,80,000 + GST)">Automatic Packaging Machine (₹6,80,000 + GST)</option>
+                                        <option value="Ravioli Making Machine (₹6,50,000 + GST)">Ravioli Making Machine (₹6,50,000 + GST)</option>
+                                        <option value="Complete Turnkey Plant Line (₹25L - ₹50L+)">Complete Turnkey Plant Line (₹25L - ₹50L+)</option>
                                     </select>
                                 </div>
                             </div>
 
                             <div>
-                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Additional Project Details / Shapes Needed</label>
-                                <textarea id="rfqMessage" rows="3" placeholder="Tell us if you need Penne, Macaroni, special voltage, or custom packaging..."
-                                          class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-orange focus:border-brand-orange text-sm outline-none transition-all"></textarea>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Project Message / Specific Requirements</label>
+                                <textarea id="rfqMessage" rows="3" placeholder="Tell us if you require Penne, Macaroni, Ravioli, or specific production tons/day..."
+                                          class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-gold focus:border-brand-gold text-xs outline-none"></textarea>
                             </div>
 
                             <div class="flex flex-col sm:flex-row gap-3 pt-2">
                                 <button type="submit" 
-                                        class="flex-1 py-4 bg-brand-orange hover:bg-brand-orangeHover text-white font-bold rounded-xl shadow-lg transition-all flex items-center justify-center gap-2">
+                                        class="flex-1 py-3 bg-brand-gold hover:bg-brand-goldHover text-brand-navy font-black rounded-full shadow transition-all flex items-center justify-center gap-2 text-xs">
                                     <i data-lucide="send" class="w-4 h-4"></i>
-                                    <span>Submit Commercial Request</span>
+                                    <span>Submit Quotation Request</span>
                                 </button>
                                 <button type="button" id="whatsappSubmitBtn"
-                                        class="py-4 px-6 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow transition-all flex items-center justify-center gap-2">
-                                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                                        class="py-3 px-6 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-full shadow transition-all flex items-center justify-center gap-2 text-xs">
+                                    <i data-lucide="message-circle" class="w-4 h-4"></i>
                                     <span>Send via WhatsApp</span>
                                 </button>
                             </div>
 
-                            <p class="text-[11px] text-slate-400 text-center">
-                                🔒 Your information is confidential and will only be used to send quotation & machinery specs.
-                            </p>
-                        </form>
-
-                        <!-- Success Alert Container -->
-                        <div id="formSuccessAlert" class="hidden mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm">
-                            <div class="flex items-center gap-2 font-bold">
-                                <i data-lucide="check-circle" class="w-5 h-5 text-emerald-600"></i>
-                                <span>Thank you! Your quotation request has been received.</span>
+                            <div id="formSuccessAlert" class="hidden p-3 rounded-xl bg-emerald-100 text-emerald-800 text-xs font-bold text-center">
+                                ✓ Request received! Our technical team will share quotation & video links shortly.
                             </div>
-                            <p class="text-xs text-emerald-700 mt-1">Our technical sales engineer will contact you shortly with the layout & quote.</p>
-                        </div>
+                        </form>
                     </div>
                 </div>
 
@@ -1205,167 +773,142 @@
         </div>
     </section>
 
-    <!-- FOOTER -->
-    <footer class="bg-slate-950 text-slate-400 pt-16 pb-12 border-t border-white/5">
+    <!-- 9. FOOTER -->
+    <footer class="bg-brand-navy text-white pt-14 pb-10 border-t border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
-                <!-- Col 1 -->
-                <div class="space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
+                
+                <div class="space-y-3">
                     <div class="flex items-center gap-2">
-                        <div class="w-9 h-9 rounded-lg bg-brand-navy flex items-center justify-center text-brand-orange">
+                        <div class="w-9 h-9 rounded-lg bg-brand-gold text-brand-navy flex items-center justify-center font-bold">
                             <i data-lucide="cog" class="w-5 h-5"></i>
                         </div>
-                        <span class="text-xl font-black text-white font-heading">
-                            APEX<span class="text-brand-orange">MACH</span>
+                        <span class="text-xl font-black font-heading">
+                            Pasta<span class="text-brand-gold">Pro</span>
                         </span>
                     </div>
-                    <p class="text-xs text-slate-400 leading-relaxed">
-                        Precision engineering of food processing machinery. Turnkey automated plants for Pasta, Macaroni, Snack Pellets, and Extruded Foods.
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Premier manufacturer of commercial food-grade pasta, macaroni, and extruded snack machinery. Starting ₹5,00,000 + GST.
                     </p>
-                    <div class="text-xs text-slate-500">
-                        GSTIN: <span class="font-mono text-slate-300">07AAACR1234F1Z8</span> (Demo Registered)
-                    </div>
                 </div>
 
-                <!-- Col 2 -->
                 <div>
-                    <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4 font-heading">Machinery Range</h4>
-                    <ul class="space-y-2 text-xs">
-                        <li><a href="#machines" class="hover:text-brand-orange transition-colors">Automatic Pasta Extruders</a></li>
-                        <li><a href="#machines" class="hover:text-brand-orange transition-colors">Continuous Multi-Tier Dryers</a></li>
-                        <li><a href="#machines" class="hover:text-brand-orange transition-colors">Turnkey Macaroni Plants (500 kg/hr)</a></li>
-                        <li><a href="#machines" class="hover:text-brand-orange transition-colors">Automatic Pouch Packing Lines</a></li>
-                        <li><a href="#shapes" class="hover:text-brand-orange transition-colors">Bronze & Teflon Custom Dies</a></li>
+                    <h4 class="text-xs font-bold text-brand-gold uppercase tracking-wider mb-3">Machinery</h4>
+                    <ul class="space-y-2 text-xs text-slate-300">
+                        <li><a href="#categories" class="hover:text-brand-gold">Pasta Extruder Machines</a></li>
+                        <li><a href="#categories" class="hover:text-brand-gold">Pasta Drying Chambers</a></li>
+                        <li><a href="#categories" class="hover:text-brand-gold">Ravioli Making Machines</a></li>
+                        <li><a href="#categories" class="hover:text-brand-gold">Automatic Packaging Units</a></li>
                     </ul>
                 </div>
 
-                <!-- Col 3 -->
                 <div>
-                    <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4 font-heading">Plant Services</h4>
-                    <ul class="space-y-2 text-xs">
-                        <li><span class="text-slate-300">Custom Factory CAD Layout</span></li>
-                        <li><span class="text-slate-300">Pan-India On-Site Installation</span></li>
-                        <li><span class="text-slate-300">Operator & Recipe Training</span></li>
-                        <li><span class="text-slate-300">Original Spare Parts Supply</span></li>
-                        <li><span class="text-slate-300">Annual Maintenance Contracts (AMC)</span></li>
+                    <h4 class="text-xs font-bold text-brand-gold uppercase tracking-wider mb-3">Plant Support</h4>
+                    <ul class="space-y-2 text-xs text-slate-300">
+                        <li>Pan-India Site Installation</li>
+                        <li>Operator & Recipe Training</li>
+                        <li>Custom Bronze & Teflon Dies</li>
+                        <li>1-Year Free Service Warranty</li>
                     </ul>
                 </div>
 
-                <!-- Col 4 -->
                 <div>
-                    <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4 font-heading">Headquarters & Works</h4>
-                    <p class="text-xs text-slate-400 mb-3">
-                        Plot 42-45, Phase-2 Industrial Area, New Delhi NCR, India.
-                    </p>
-                    <p class="text-xs text-slate-400 mb-4">
-                        Hours: Mon - Sat (9:00 AM - 7:00 PM IST)
-                    </p>
-                    <a href="https://wa.me/919876543210" 
-                       class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white text-xs font-semibold px-3 py-2 rounded-lg transition-colors">
-                        <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400"></i>
-                        <span>WhatsApp Quick Support</span>
+                    <h4 class="text-xs font-bold text-brand-gold uppercase tracking-wider mb-3">Head Office</h4>
+                    <p class="text-xs text-slate-300 mb-2">Phase-2 Industrial Area, New Delhi, India</p>
+                    <p class="text-xs text-slate-300 mb-3">Phone: +91 98765 43210</p>
+                    <a href="https://wa.me/919876543210" class="inline-flex items-center gap-1.5 text-xs text-brand-gold font-bold hover:underline">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span>Chat on WhatsApp</span>
                     </a>
                 </div>
+
             </div>
 
-            <!-- Bottom Copyright -->
-            <div class="border-t border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-                <p>© 2026 ApexMach Industrial Systems. All rights reserved.</p>
-                <p class="flex items-center gap-4">
-                    <span>Engineered for Maximum Production & Reliability</span>
-                </p>
+            <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-2">
+                <p>© 2026 PastaPro Machines. All Rights Reserved.</p>
+                <p>Designed for Efficiency & Long-Lasting Industrial Production</p>
             </div>
         </div>
     </footer>
 
-    <!-- FLOATING WHATSAPP BUTTON (ALWAYS ON SCREEN) -->
-    <a href="https://wa.me/919876543210?text=Hello%20ApexMach%20Team%2C%20I%20am%20interested%20in%20Pasta%20Making%20Machines." 
-       target="_blank" 
-       class="fixed bottom-6 right-6 z-50 bg-emerald-600 hover:bg-emerald-500 text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-all flex items-center justify-center group"
-       title="Chat with us on WhatsApp">
-        <i data-lucide="message-circle" class="w-7 h-7"></i>
-        <span class="max-w-0 overflow-hidden whitespace-nowrap group-hover:max-w-xs transition-all duration-300 text-xs font-bold pl-0 group-hover:pl-2">
-            Chat on WhatsApp
-        </span>
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <a href="https://wa.me/919876543210?text=Hello%20PastaPro%2C%20I%20am%20interested%20in%20Pasta%20Making%20Machines." 
+       target="_blank"
+       class="fixed bottom-6 right-6 z-50 bg-emerald-600 hover:bg-emerald-500 text-white p-3.5 rounded-full shadow-2xl hover:scale-110 transition-all flex items-center justify-center"
+       title="Chat on WhatsApp">
+        <i data-lucide="message-circle" class="w-6 h-6"></i>
     </a>
 
-    <!-- DETAIL / TECH SPECS MODAL -->
+    <!-- TECH SPECS MODAL -->
     <div id="detailModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-        <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden border border-slate-200 animate-in fade-in zoom-in-95 duration-200">
+        <div class="bg-white w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden border border-slate-200">
             <div class="bg-brand-navy text-white px-6 py-4 flex items-center justify-between">
                 <div>
-                    <h3 id="modalMachineTitle" class="text-lg font-bold font-heading">Machine Technical Specifications</h3>
-                    <span id="modalMachineCode" class="text-xs text-brand-orange font-semibold">MODEL APEX-000</span>
+                    <h3 id="modalMachineTitle" class="text-base sm:text-lg font-bold font-heading">Machine Technical Specifications</h3>
+                    <span id="modalMachineCode" class="text-xs text-brand-gold font-semibold">MODEL APEX-000</span>
                 </div>
-                <button onclick="closeDetailModal()" class="text-slate-400 hover:text-white p-1 rounded-lg">
-                    <i data-lucide="x" class="w-6 h-6"></i>
+                <button onclick="closeDetailModal()" class="text-slate-400 hover:text-white p-1">
+                    <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
 
             <div class="p-6 max-h-[70vh] overflow-y-auto space-y-4">
-                <p id="modalMachineDesc" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+                <p id="modalMachineDesc" class="text-xs text-slate-600 leading-relaxed"></p>
 
-                <div class="border rounded-xl overflow-hidden">
+                <div class="border rounded-2xl overflow-hidden">
                     <table class="w-full text-xs text-left">
                         <tbody id="modalSpecsTableBody" class="divide-y divide-slate-100">
-                            <!-- Injected dynamically via JS -->
+                            <!-- Injected dynamically -->
                         </tbody>
                     </table>
                 </div>
-
-                <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900 flex items-start gap-2">
-                    <i data-lucide="alert-circle" class="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5"></i>
-                    <span>Har machine ke saath custom dies, standard tool-kit, aur foundation drawings include hoti hain. On-site commissioning included.</span>
-                </div>
             </div>
 
-            <div class="bg-slate-50 px-6 py-4 border-t border-slate-100 flex flex-col sm:flex-row justify-end gap-3">
-                <button onclick="closeDetailModal()" class="px-5 py-2.5 text-xs font-bold text-slate-600 hover:bg-slate-200 rounded-lg transition-colors">
+            <div class="bg-slate-50 px-6 py-4 border-t border-slate-100 flex justify-end gap-3">
+                <button onclick="closeDetailModal()" class="px-5 py-2 text-xs font-bold text-slate-600 hover:bg-slate-200 rounded-full">
                     Close
                 </button>
-                <button id="modalQuoteActionBtn" class="px-6 py-2.5 text-xs font-bold bg-brand-orange hover:bg-brand-orangeHover text-white rounded-lg shadow-md transition-colors flex items-center justify-center gap-1.5">
-                    <i data-lucide="send" class="w-4 h-4"></i>
-                    <span>Get Official Quote</span>
+                <button id="modalQuoteActionBtn" class="px-6 py-2 text-xs font-black bg-brand-gold hover:bg-brand-goldHover text-brand-navy rounded-full shadow-md">
+                    Request Quotation
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- RFQ POPUP MODAL -->
+    <!-- QUICK QUOTE POPUP MODAL -->
     <div id="quickQuoteModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-        <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden border border-slate-200">
+        <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden border border-slate-200">
             <div class="bg-brand-navy text-white px-6 py-4 flex items-center justify-between">
                 <div>
-                    <h3 class="text-lg font-bold font-heading">Get Direct Manufacturer Quote</h3>
-                    <span id="quickQuoteMachineName" class="text-xs text-brand-orange font-medium">Selected Machine</span>
+                    <h3 class="text-base font-bold font-heading">Get Direct Manufacturer Quote</h3>
+                    <span id="quickQuoteMachineName" class="text-xs text-brand-gold font-medium">Selected Machine</span>
                 </div>
-                <button onclick="closeQuoteModal()" class="text-slate-400 hover:text-white p-1 rounded-lg">
-                    <i data-lucide="x" class="w-6 h-6"></i>
+                <button onclick="closeQuoteModal()" class="text-slate-400 hover:text-white p-1">
+                    <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
 
-            <form id="quickQuoteForm" class="p-6 space-y-4">
+            <form id="quickQuoteForm" class="p-6 space-y-3">
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Your Name *</label>
-                    <input type="text" id="qqName" required placeholder="Full Name" class="w-full px-4 py-2.5 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-orange outline-none">
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Your Name *</label>
+                    <input type="text" id="qqName" required placeholder="Full Name" class="w-full px-4 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-gold outline-none">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Phone / WhatsApp Number *</label>
-                    <input type="tel" id="qqPhone" required placeholder="+91 98765 43210" class="w-full px-4 py-2.5 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-orange outline-none">
+                    <label class="block text-xs font-bold text-slate-700 mb-1">WhatsApp / Phone Number *</label>
+                    <input type="tel" id="qqPhone" required placeholder="+91 98765 43210" class="w-full px-4 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-gold outline-none">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">City / Location</label>
-                    <input type="text" id="qqCity" placeholder="Your City & State" class="w-full px-4 py-2.5 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-orange outline-none">
+                    <label class="block text-xs font-bold text-slate-700 mb-1">City / Location</label>
+                    <input type="text" id="qqCity" placeholder="City & State" class="w-full px-4 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-gold outline-none">
                 </div>
 
                 <div class="pt-2 flex flex-col sm:flex-row gap-2">
-                    <button type="submit" class="flex-1 py-3 bg-brand-orange hover:bg-brand-orangeHover text-white font-bold text-xs rounded-xl shadow transition-colors flex items-center justify-center gap-1.5">
-                        <i data-lucide="mail" class="w-4 h-4"></i>
-                        <span>Submit Quote Request</span>
+                    <button type="submit" class="flex-1 py-2.5 bg-brand-gold hover:bg-brand-goldHover text-brand-navy font-black text-xs rounded-full shadow">
+                        Submit Quote
                     </button>
-                    <button type="button" id="qqWhatsAppBtn" class="py-3 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow transition-colors flex items-center justify-center gap-1.5">
+                    <button type="button" id="qqWhatsAppBtn" class="py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-full shadow flex items-center justify-center gap-1">
                         <i data-lucide="message-circle" class="w-4 h-4"></i>
-                        <span>Send WhatsApp</span>
+                        <span>WhatsApp</span>
                     </button>
                 </div>
             </form>
@@ -1374,7 +917,7 @@
 
     <!-- VIDEO DEMO MODAL -->
     <div id="videoModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-        <div class="bg-black w-full max-w-3xl rounded-2xl overflow-hidden border border-white/20 shadow-2xl relative">
+        <div class="bg-black w-full max-w-3xl rounded-3xl overflow-hidden border border-white/20 shadow-2xl relative">
             <button onclick="closeVideoModal()" class="absolute top-3 right-3 z-10 text-white bg-black/60 p-2 rounded-full hover:bg-black">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
@@ -1384,10 +927,9 @@
         </div>
     </div>
 
-    <!-- Custom Script -->
+    <!-- Custom Logic Script -->
     <script src="script.js"></script>
     <script>
-        // Initialize Lucide icons on load
         lucide.createIcons();
     </script>
 </body>
