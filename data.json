@@ -1,0 +1,101 @@
+{
+  "settings": {
+    "companyName": "PastaPro Machines",
+    "phone": "+91 98765 43210",
+    "whatsapp": "919876543210",
+    "email": "sales@pastapro.in",
+    "location": "New Delhi, India",
+    "address": "Phase-2 Industrial Area, New Delhi, India",
+    "startingPrice": "₹5,00,000 + GST",
+    "announcement": "AUTOMATIC • HIGH PERFORMANCE • LONG LASTING",
+    "adminPin": "admin123"
+  },
+  "machines": [
+    {
+      "id": "APEX-EXT-120",
+      "model": "PASTAPRO-EXT-120",
+      "title": "Industrial Pasta Extruder",
+      "category": "extruder",
+      "price": "₹5,00,000 + GST",
+      "capacity": "100 - 150 kg/hour",
+      "badge": "High Capacity • Fully Automatic",
+      "image": "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=600&q=80",
+      "description": "Heavy-duty commercial food extruder designed for continuous pasta and macaroni extrusion. Manufactured with SS-304 food-grade contact materials, water-cooled extrusion barrel, and electronic variable-speed rotating cutter.",
+      "specs": [
+        { "label": "Production Output", "value": "100 to 150 kg/hour (finished pasta)" },
+        { "label": "Electric Power", "value": "15 HP (11 kW) / 415V / 3-Phase" },
+        { "label": "Extruder Material", "value": "Nitrided Alloy with SS-304 Sleeve" },
+        { "label": "Cooling System", "value": "Chilled Water Circulation Jacket" },
+        { "label": "Warranty", "value": "1-Year Comprehensive Warranty" }
+      ]
+    },
+    {
+      "id": "APEX-EXT-300",
+      "model": "PASTAPRO-EXT-300",
+      "title": "Pasta Making Machines (Commercial)",
+      "category": "extruder",
+      "price": "₹12,00,000 + GST",
+      "capacity": "250 - 300 kg/hour",
+      "badge": "High Efficiency • Continuous",
+      "image": "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=600&q=80",
+      "description": "Advanced dual-vat continuous pasta production plant. Equipped with automated water and semolina dosing, de-aeration vacuum channel, and touchscreen control panel.",
+      "specs": [
+        { "label": "Production Output", "value": "250 to 300 kg/hour" },
+        { "label": "Motor Power", "value": "28 HP (21 kW) / 415V 50Hz" },
+        { "label": "Vacuum System", "value": "Liquid ring pump (-0.08 MPa)" },
+        { "label": "Control Panel", "value": "Siemens / Delta Digital Touchscreen PLC" }
+      ]
+    },
+    {
+      "id": "APEX-RAV-80",
+      "model": "PASTAPRO-RAV-80",
+      "title": "Ravioli Making Machines",
+      "category": "ravioli",
+      "price": "₹6,50,000 + GST",
+      "capacity": "60 - 90 kg/hour",
+      "badge": "Precision Filling • Interchangeable Rollers",
+      "image": "https://images.unsplash.com/photo-1581092162384-8987c1d64718?auto=format&fit=crop&w=600&q=80",
+      "description": "Precision automated double-sheet ravioli machine. Accepts various fillings (vegetables, cheese, meat) with adjustable dosing piston, interchangeable moulding rollers, and automatic scrap separator.",
+      "specs": [
+        { "label": "Production Speed", "value": "60 to 90 kg/hour" },
+        { "label": "Sheet Width", "value": "160 mm dual calibrated sheet rollers" },
+        { "label": "Power Rating", "value": "3.5 HP (2.6 kW)" },
+        { "label": "Shapes Supported", "value": "Square, Round, Half-Moon, Triangle" }
+      ]
+    },
+    {
+      "id": "APEX-DRY-5T",
+      "model": "PASTAPRO-DRY-5T",
+      "title": "Pasta Drying Chamber",
+      "category": "dryer",
+      "price": "₹7,50,000 + GST",
+      "capacity": "300 - 500 kg/batch",
+      "badge": "Energy Efficient • Large Capacity",
+      "image": "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=600&q=80",
+      "description": "Energy-efficient multi-tier circulation drying room for uniform moisture extraction down to 12.5%. Features digital humidity expulsion sensors, insulated 100mm panels, and bi-directional air blowers.",
+      "specs": [
+        { "label": "Drying Capacity", "value": "300 to 500 kg per drying cycle" },
+        { "label": "Tray Capacity", "value": "100 to 120 Food-Grade Wooden/SS Trays" },
+        { "label": "Heating Method", "value": "Electric Fin Heaters / Gas / Steam" },
+        { "label": "Power Rating", "value": "12 kW to 18 kW" }
+      ]
+    },
+    {
+      "id": "APEX-PACK-10H",
+      "model": "PASTAPRO-PACK-10H",
+      "title": "Automatic Packaging Machine",
+      "category": "packaging",
+      "price": "₹6,80,000 + GST",
+      "capacity": "45 - 65 Packets/min",
+      "badge": "Fast • Reliable • Smart Control",
+      "image": "https://images.unsplash.com/photo-1587293852726-70cdb56c2866?auto=format&fit=crop&w=600&q=80",
+      "description": "Computerized combination 10-head multi-weighed vertical form-fill-seal (VFFS) machine. Specially configured for fragile pasta and macaroni to prevent edge chipping.",
+      "specs": [
+        { "label": "Packaging Speed", "value": "45 to 65 pouches/minute" },
+        { "label": "Weighing Accuracy", "value": "± 0.5g to 1.0g" },
+        { "label": "Pouch Sizes", "value": "100g, 200g, 500g, 1kg pillows & gussets" },
+        { "label": "Power Rating", "value": "4.5 kW" }
+      ]
+    }
+  ]
+}

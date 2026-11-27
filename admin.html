@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PastaPro Admin Control Panel</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            navy: '#0B1B38',
+                            navyDark: '#071226',
+                            gold: '#FFB800',
+                            goldHover: '#E5A500'
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['Outfit', 'sans-serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #F1F5F9; }
+        h1, h2, h3, h4 { font-family: 'Outfit', sans-serif; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen">
+
+    <!-- LOGIN SCREEN (Password Protected) -->
+    <div id="loginGate" class="fixed inset-0 z-50 bg-brand-navy flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-8 max-w-sm w-full shadow-2xl border border-white/10 text-center space-y-5 animate-in fade-in zoom-in-95">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-50 text-brand-gold flex items-center justify-center shadow">
+                <i data-lucide="shield-lock" class="w-8 h-8 text-brand-navy"></i>
+            </div>
+            <div>
+                <h2 class="text-2xl font-black text-brand-navy font-heading">Owner Portal Login</h2>
+                <p class="text-xs text-slate-500 mt-1">Manage machines, prices & inquiries</p>
+            </div>
+            <form id="loginForm" class="space-y-4">
+                <div>
+                    <input type="password" id="adminPasswordInput" placeholder="Enter Admin PIN (Default: admin123)" required
+                           class="w-full text-center px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-gold focus:border-brand-gold text-sm outline-none font-mono">
+                    <p id="loginErrorMsg" class="text-xs text-rose-500 font-semibold mt-1 hidden">Incorrect PIN. Try: admin123</p>
+                </div>
+                <button type="submit" class="w-full py-3 bg-brand-gold hover:bg-brand-goldHover text-brand-navy font-extrabold rounded-xl shadow transition-all">
+                    Unlock Dashboard
+                </button>
+            </form>
+            <p class="text-[11px] text-slate-400">Default Access PIN: <code class="bg-slate-100 px-1 py-0.5 rounded font-bold text-slate-600">admin123</code></p>
+        </div>
+    </div>
+
+    <!-- MAIN ADMIN INTERFACE -->
+    <div id="adminApp" class="hidden">
+        
+        <!-- Top Navigation -->
+        <header class="bg-brand-navy text-white px-6 py-4 sticky top-0 z-30 shadow-md">
+            <div class="max-w-7xl mx-auto flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-brand-gold text-brand-navy flex items-center justify-center font-bold">
+                        <i data-lucide="cog" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="text-lg font-black font-heading leading-none block">Pasta<span class="text-brand-gold">Pro</span> Control Hub</span>
+                        <span class="text-[11px] text-slate-400">Owner Content Management System</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <a href="index.html" target="_blank" class="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white text-xs font-semibold px-4 py-2 rounded-full transition-colors">
+                        <i data-lucide="external-link" class="w-3.5 h-3.5 text-brand-gold"></i>
+                        <span>View Live Website</span>
+                    </a>
+                    <button onclick="handleLogout()" class="inline-flex items-center gap-1.5 bg-rose-600/90 hover:bg-rose-700 text-white text-xs font-semibold px-4 py-2 rounded-full transition-colors">
+                        <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                        <span>Log Out</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+
+            <!-- Notification Toast -->
+            <div id="saveToast" class="hidden fixed bottom-6 right-6 z-50 bg-emerald-600 text-white px-6 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 font-semibold text-sm">
+                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                <span id="saveToastMsg">Changes saved successfully!</span>
+            </div>
+
+            <!-- Tabs Header -->
+            <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+                <button onclick="switchTab('machines')" id="tabBtn-machines" class="tab-btn active px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-brand-navy text-white shadow-sm flex items-center gap-2">
+                    <i data-lucide="package" class="w-4 h-4"></i>
+                    <span>Manage Machines & Prices</span>
+                </button>
+                <button onclick="switchTab('settings')" id="tabBtn-settings" class="tab-btn px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm bg-white text-slate-700 hover:bg-slate-100 flex items-center gap-2">
+                    <i data-lucide="sliders" class="w-4 h-4"></i>
+                    <span>Contact & Company Info</span>
+                </button>
+                <button onclick="switchTab('inquiries')" id="tabBtn-inquiries" class="tab-btn px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm bg-white text-slate-700 hover:bg-slate-100 flex items-center gap-2">
+                    <i data-lucide="inbox" class="w-4 h-4"></i>
+                    <span>Customer Inquiries (<span id="inquiryCountBadge">0</span>)</span>
+                </button>
+                <button onclick="switchTab('backup')" id="tabBtn-backup" class="tab-btn px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm bg-white text-slate-700 hover:bg-slate-100 flex items-center gap-2">
+                    <i data-lucide="database" class="w-4 h-4"></i>
+                    <span>Backup & Sync</span>
+                </button>
+            </div>
+
+            <!-- TAB 1: MANAGE MACHINES -->
+            <div id="tabContent-machines" class="space-y-6">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
+                    <div>
+                        <h3 class="text-xl font-bold font-heading text-brand-navy">Machinery Catalog (<span id="totalMachineCount">0</span>)</h3>
+                        <p class="text-xs text-slate-500">Edit prices, descriptions, images, or add new models.</p>
+                    </div>
+                    <button onclick="openAddMachineModal()" class="px-5 py-2.5 bg-brand-gold hover:bg-brand-goldHover text-brand-navy text-xs font-black rounded-full shadow flex items-center gap-1.5">
+                        <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                        <span>Add New Machine</span>
+                    </button>
+                </div>
+
+                <!-- Machines Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="adminMachinesList">
+                    <!-- Injected dynamically via JS -->
+                </div>
+            </div>
+
+            <!-- TAB 2: COMPANY & CONTACT SETTINGS -->
+            <div id="tabContent-settings" class="hidden space-y-6">
+                <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-sm border border-slate-200 max-w-3xl">
+                    <h3 class="text-xl font-bold font-heading text-brand-navy mb-1">Company Contact & Announcement Settings</h3>
+                    <p class="text-xs text-slate-500 mb-6">These details will be updated across the website header, footer, and WhatsApp buttons.</p>
+
+                    <form id="settingsForm" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Company Display Name</label>
+                                <input type="text" id="setCompanyName" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Hero Starting Price Tag</label>
+                                <input type="text" id="setStartingPrice" placeholder="e.g. ₹5,00,000 + GST" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Sales Phone Number</label>
+                                <input type="text" id="setPhone" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">WhatsApp Number (Without +)</label>
+                                <input type="text" id="setWhatsapp" placeholder="919876543210" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-xs">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Official Sales Email</label>
+                                <input type="email" id="setEmail" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Location / City Tag</label>
+                                <input type="text" id="setLocation" placeholder="New Delhi, India" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-xs">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Complete Factory / Works Address</label>
+                            <input type="text" id="setAddress" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-xs">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Hero Announcement Banner</label>
+                            <input type="text" id="setAnnouncement" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-xs">
+                        </div>
+
+                        <div class="pt-2">
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Change Admin PIN</label>
+                            <input type="text" id="setAdminPin" placeholder="admin123" class="w-48 px-4 py-2 rounded-xl border border-slate-300 text-xs font-mono">
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-100 flex justify-end">
+                            <button type="submit" class="px-6 py-3 bg-brand-gold hover:bg-brand-goldHover text-brand-navy text-xs font-black rounded-full shadow flex items-center gap-1.5">
+                                <i data-lucide="save" class="w-4 h-4"></i>
+                                <span>Save Company Details</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- TAB 3: CUSTOMER INQUIRIES -->
+            <div id="tabContent-inquiries" class="hidden space-y-6">
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200">
+                    <div class="flex justify-between items-center mb-4">
+                        <div>
+                            <h3 class="text-xl font-bold font-heading text-brand-navy">Website Quotation Inquiries</h3>
+                            <p class="text-xs text-slate-500">Customer leads generated through the RFQ forms.</p>
+                        </div>
+                        <button onclick="clearAllInquiries()" class="px-4 py-2 text-xs font-bold text-rose-600 hover:bg-rose-50 rounded-xl transition-colors">
+                            Clear All Leads
+                        </button>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-xs text-left">
+                            <thead class="bg-slate-50 text-slate-500 uppercase font-bold border-b">
+                                <tr>
+                                    <th class="px-4 py-3">Date</th>
+                                    <th class="px-4 py-3">Customer</th>
+                                    <th class="px-4 py-3">Phone / WhatsApp</th>
+                                    <th class="px-4 py-3">City</th>
+                                    <th class="px-4 py-3">Machine Requested</th>
+                                    <th class="px-4 py-3">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inquiriesTableBody" class="divide-y divide-slate-100">
+                                <!-- Injected via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 4: BACKUP & SYNC -->
+            <div id="tabContent-backup" class="hidden space-y-6">
+                <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-sm border border-slate-200 max-w-2xl space-y-4">
+                    <h3 class="text-xl font-bold font-heading text-brand-navy">Cloud Backup & Server Sync</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Aap apne saare data (machines, prices, contact details) ka backup JSON file ke roop mein download kar sakte hain, ya Hostinger server par permanent publish kar sakte hain.
+                    </p>
+
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <button onclick="downloadBackupJson()" class="px-5 py-3 bg-brand-navy hover:bg-slate-800 text-white font-bold text-xs rounded-xl flex items-center gap-2">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            <span>Download data.json Backup</span>
+                        </button>
+                        <button onclick="resetToFactoryDefault()" class="px-5 py-3 border border-slate-300 hover:bg-slate-100 text-slate-700 font-bold text-xs rounded-xl">
+                            Reset to Default Settings
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- MACHINE EDIT / ADD MODAL -->
+    <div id="machineModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+        <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden border border-slate-200 animate-in fade-in zoom-in-95">
+            <div class="bg-brand-navy text-white px-6 py-4 flex items-center justify-between">
+                <h3 id="machineModalHeading" class="text-base font-bold font-heading">Edit Machine Details</h3>
+                <button onclick="closeMachineModal()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+
+            <form id="machineEditForm" class="p-6 space-y-3 max-h-[75vh] overflow-y-auto">
+                <input type="hidden" id="editMachineId">
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Machine Title *</label>
+                    <input type="text" id="editTitle" required class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-gold outline-none">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Model Code *</label>
+                        <input type="text" id="editModel" required class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-gold outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Category *</label>
+                        <select id="editCategory" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-gold outline-none bg-white">
+                            <option value="extruder">Pasta Extruder</option>
+                            <option value="dryer">Drying Chamber</option>
+                            <option value="ravioli">Ravioli Making</option>
+                            <option value="packaging">Packaging</option>
+                            <option value="turnkey">Turnkey Plant Line</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Price Tag *</label>
+                        <input type="text" id="editPrice" required placeholder="e.g. ₹5,00,000 + GST" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-gold outline-none font-bold text-amber-600">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Production Capacity</label>
+                        <input type="text" id="editCapacity" placeholder="e.g. 150 kg/hour" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-gold outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Feature Badge</label>
+                    <input type="text" id="editBadge" placeholder="e.g. High Capacity • Fully Automatic" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-gold outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Image URL (Web link)</label>
+                    <input type="url" id="editImage" required class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-gold outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Technical Description</label>
+                    <textarea id="editDesc" rows="3" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-gold outline-none"></textarea>
+                </div>
+
+                <div class="pt-3 border-t border-slate-100 flex justify-end gap-2">
+                    <button type="button" onclick="closeMachineModal()" class="px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100 rounded-full">Cancel</button>
+                    <button type="submit" class="px-5 py-2 text-xs font-black bg-brand-gold hover:bg-brand-goldHover text-brand-navy rounded-full shadow">Save Machine</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Core Admin Logic -->
+    <script>
+        // Default Baseline Data
+        const DEFAULT_DATA = {
+            settings: {
+                companyName: "PastaPro Machines",
+                phone: "+91 98765 43210",
+                whatsapp: "919876543210",
+                email: "sales@pastapro.in",
+                location: "New Delhi, India",
+                address: "Phase-2 Industrial Area, New Delhi, India",
+                startingPrice: "₹5,00,000 + GST",
+                announcement: "AUTOMATIC • HIGH PERFORMANCE • LONG LASTING",
+                adminPin: "admin123"
+            },
+            machines: [
+                {
+                    id: "APEX-EXT-120",
+                    model: "PASTAPRO-EXT-120",
+                    title: "Industrial Pasta Extruder",
+                    category: "extruder",
+                    price: "₹5,00,000 + GST",
+                    capacity: "100 - 150 kg/hour",
+                    badge: "High Capacity • Fully Automatic",
+                    image: "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=600&q=80",
+                    description: "Heavy-duty commercial food extruder designed for continuous pasta and macaroni extrusion. Manufactured with SS-304 food-grade contact materials."
+                },
+                {
+                    id: "APEX-EXT-300",
+                    model: "PASTAPRO-EXT-300",
+                    title: "Pasta Making Machines (Commercial)",
+                    category: "extruder",
+                    price: "₹12,00,000 + GST",
+                    capacity: "250 - 300 kg/hour",
+                    badge: "High Efficiency • Continuous",
+                    image: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=600&q=80",
+                    description: "Advanced dual-vat continuous pasta production plant. Equipped with automated dosing and touchscreen control."
+                },
+                {
+                    id: "APEX-RAV-80",
+                    model: "PASTAPRO-RAV-80",
+                    title: "Ravioli Making Machines",
+                    category: "ravioli",
+                    price: "₹6,50,000 + GST",
+                    capacity: "60 - 90 kg/hour",
+                    badge: "Precision Filling • Interchangeable",
+                    image: "https://images.unsplash.com/photo-1581092162384-8987c1d64718?auto=format&fit=crop&w=600&q=80",
+                    description: "Precision automated double-sheet ravioli machine. Accepts various fillings with adjustable dosing piston."
+                },
+                {
+                    id: "APEX-DRY-5T",
+                    model: "PASTAPRO-DRY-5T",
+                    title: "Pasta Drying Chamber",
+                    category: "dryer",
+                    price: "₹7,50,000 + GST",
+                    capacity: "300 - 500 kg/batch",
+                    badge: "Energy Efficient • Large Capacity",
+                    image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=600&q=80",
+                    description: "Energy-efficient multi-tier circulation drying room for uniform moisture extraction down to 12.5%."
+                },
+                {
+                    id: "APEX-PACK-10H",
+                    model: "PASTAPRO-PACK-10H",
+                    title: "Automatic Packaging Machine",
+                    category: "packaging",
+                    price: "₹6,80,000 + GST",
+                    capacity: "45 - 65 Packets/min",
+                    badge: "Fast • Reliable • Smart Control",
+                    image: "https://images.unsplash.com/photo-1587293852726-70cdb56c2866?auto=format&fit=crop&w=600&q=80",
+                    description: "Computerized combination 10-head multi-weighed vertical form-fill-seal (VFFS) packaging unit."
+                }
+            ]
+        };
+
+        // App State
+        let appData = JSON.parse(localStorage.getItem('pastapro_data')) || DEFAULT_DATA;
+
+        // Login Handler
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const inputPin = document.getElementById('adminPasswordInput').value.trim();
+            const validPin = (appData.settings && appData.settings.adminPin) ? appData.settings.adminPin : 'admin123';
+
+            if (inputPin === validPin) {
+                sessionStorage.setItem('pastapro_admin_auth', 'true');
+                document.getElementById('loginGate').classList.add('hidden');
+                document.getElementById('adminApp').classList.remove('hidden');
+                initAdminDashboard();
+            } else {
+                document.getElementById('loginErrorMsg').classList.remove('hidden');
+            }
+        });
+
+        // Check active session on load
+        if (sessionStorage.getItem('pastapro_admin_auth') === 'true') {
+            document.getElementById('loginGate').classList.add('hidden');
+            document.getElementById('adminApp').classList.remove('hidden');
+            initAdminDashboard();
+        }
+
+        function handleLogout() {
+            sessionStorage.removeItem('pastapro_admin_auth');
+            location.reload();
+        }
+
+        // Tab Switching
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-brand-navy', 'text-white');
+                btn.classList.add('bg-white', 'text-slate-700');
+            });
+            const activeBtn = document.getElementById(`tabBtn-${tabId}`);
+            if (activeBtn) {
+                activeBtn.classList.add('active', 'bg-brand-navy', 'text-white');
+                activeBtn.classList.remove('bg-white', 'text-slate-700');
+            }
+
+            ['machines', 'settings', 'inquiries', 'backup'].forEach(id => {
+                document.getElementById(`tabContent-${id}`).classList.add('hidden');
+            });
+            document.getElementById(`tabContent-${tabId}`).classList.remove('hidden');
+        }
+
+        // Initialize Dashboard
+        function initAdminDashboard() {
+            renderMachinesList();
+            populateSettingsForm();
+            renderInquiriesList();
+            lucide.createIcons();
+        }
+
+        // Render Machines List
+        function renderMachinesList() {
+            const container = document.getElementById('adminMachinesList');
+            container.innerHTML = '';
+            document.getElementById('totalMachineCount').textContent = appData.machines.length;
+
+            appData.machines.forEach((m, idx) => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-col justify-between hover:shadow-md transition-shadow';
+                card.innerHTML = `
+                    <div>
+                        <div class="h-36 rounded-xl bg-slate-100 overflow-hidden mb-3 p-2 flex items-center justify-center">
+                            <img src="${m.image}" alt="${m.title}" class="max-h-full object-contain">
+                        </div>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-amber-600 block mb-0.5">${m.category}</span>
+                        <h4 class="font-bold text-sm text-brand-navy font-heading mb-1">${m.title}</h4>
+                        <div class="text-xs text-slate-500 font-mono mb-2">Model: ${m.model}</div>
+                        <div class="text-sm font-black text-brand-navy mb-3">${m.price}</div>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
+                        <button onclick="editMachine(${idx})" class="px-3 py-1.5 text-xs font-bold text-brand-navy hover:bg-slate-100 rounded-lg transition-colors flex items-center gap-1">
+                            <i data-lucide="edit-3" class="w-3.5 h-3.5"></i> Edit
+                        </button>
+                        <button onclick="deleteMachine(${idx})" class="px-3 py-1.5 text-xs font-bold text-rose-600 hover:bg-rose-50 rounded-lg transition-colors flex items-center gap-1">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Delete
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        // Open Edit Modal
+        function editMachine(idx) {
+            const m = appData.machines[idx];
+            document.getElementById('machineModalHeading').textContent = 'Edit Machine Details';
+            document.getElementById('editMachineId').value = idx;
+            document.getElementById('editTitle').value = m.title;
+            document.getElementById('editModel').value = m.model;
+            document.getElementById('editCategory').value = m.category;
+            document.getElementById('editPrice').value = m.price;
+            document.getElementById('editCapacity').value = m.capacity || '';
+            document.getElementById('editBadge').value = m.badge || '';
+            document.getElementById('editImage').value = m.image;
+            document.getElementById('editDesc').value = m.description || '';
+
+            document.getElementById('machineModal').classList.remove('hidden');
+        }
+
+        // Open Add Modal
+        function openAddMachineModal() {
+            document.getElementById('machineModalHeading').textContent = 'Add New Machine';
+            document.getElementById('editMachineId').value = '-1';
+            document.getElementById('machineEditForm').reset();
+            document.getElementById('machineModal').classList.remove('hidden');
+        }
+
+        function closeMachineModal() {
+            document.getElementById('machineModal').classList.add('hidden');
+        }
+
+        // Handle Machine Save
+        document.getElementById('machineEditForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const idx = parseInt(document.getElementById('editMachineId').value);
+            const machineObj = {
+                id: document.getElementById('editModel').value.replace(/\s+/g, '-').toUpperCase(),
+                title: document.getElementById('editTitle').value,
+                model: document.getElementById('editModel').value,
+                category: document.getElementById('editCategory').value,
+                price: document.getElementById('editPrice').value,
+                capacity: document.getElementById('editCapacity').value,
+                badge: document.getElementById('editBadge').value,
+                image: document.getElementById('editImage').value,
+                description: document.getElementById('editDesc').value
+            };
+
+            if (idx === -1) {
+                appData.machines.push(machineObj);
+            } else {
+                appData.machines[idx] = machineObj;
+            }
+
+            saveAppData('Machine saved successfully!');
+            closeMachineModal();
+            renderMachinesList();
+        });
+
+        // Delete Machine
+        function deleteMachine(idx) {
+            if (confirm(`Are you sure you want to delete "${appData.machines[idx].title}"?`)) {
+                appData.machines.splice(idx, 1);
+                saveAppData('Machine deleted!');
+                renderMachinesList();
+            }
+        }
+
+        // Populate Settings
+        function populateSettingsForm() {
+            const s = appData.settings || {};
+            document.getElementById('setCompanyName').value = s.companyName || '';
+            document.getElementById('setStartingPrice').value = s.startingPrice || '';
+            document.getElementById('setPhone').value = s.phone || '';
+            document.getElementById('setWhatsapp').value = s.whatsapp || '';
+            document.getElementById('setEmail').value = s.email || '';
+            document.getElementById('setLocation').value = s.location || '';
+            document.getElementById('setAddress').value = s.address || '';
+            document.getElementById('setAnnouncement').value = s.announcement || '';
+            document.getElementById('setAdminPin').value = s.adminPin || 'admin123';
+        }
+
+        // Save Settings
+        document.getElementById('settingsForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            appData.settings = {
+                companyName: document.getElementById('setCompanyName').value,
+                startingPrice: document.getElementById('setStartingPrice').value,
+                phone: document.getElementById('setPhone').value,
+                whatsapp: document.getElementById('setWhatsapp').value,
+                email: document.getElementById('setEmail').value,
+                location: document.getElementById('setLocation').value,
+                address: document.getElementById('setAddress').value,
+                announcement: document.getElementById('setAnnouncement').value,
+                adminPin: document.getElementById('setAdminPin').value || 'admin123'
+            };
+
+            saveAppData('Company details saved successfully!');
+        });
+
+        // Render Inquiries Table
+        function renderInquiriesList() {
+            const inquiries = JSON.parse(localStorage.getItem('pastapro_inquiries')) || [];
+            const tbody = document.getElementById('inquiriesTableBody');
+            document.getElementById('inquiryCountBadge').textContent = inquiries.length;
+            tbody.innerHTML = '';
+
+            if (inquiries.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="text-center py-6 text-slate-400">No quotation inquiries received yet.</td></tr>`;
+                return;
+            }
+
+            inquiries.forEach((item, index) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="px-4 py-3 text-slate-500 whitespace-nowrap">${item.date || 'Today'}</td>
+                    <td class="px-4 py-3 font-bold text-slate-800">${item.name}</td>
+                    <td class="px-4 py-3 font-mono">${item.phone}</td>
+                    <td class="px-4 py-3">${item.city}</td>
+                    <td class="px-4 py-3 text-brand-navy font-semibold">${item.machine || 'General Inquiry'}</td>
+                    <td class="px-4 py-3">
+                        <a href="https://wa.me/${item.phone.replace(/[^0-9]/g, '')}" target="_blank" class="text-emerald-600 hover:underline font-bold">Reply on WhatsApp</a>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function clearAllInquiries() {
+            if (confirm('Clear all stored inquiries?')) {
+                localStorage.removeItem('pastapro_inquiries');
+                renderInquiriesList();
+            }
+        }
+
+        // Core Save Engine (LocalStorage + Server JSON Sync)
+        function saveAppData(toastMessage) {
+            localStorage.setItem('pastapro_data', JSON.stringify(appData));
+            
+            // Also attempt server sync if running on Hostinger with PHP
+            fetch('save-data.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(appData)
+            }).catch(() => {
+                // Silently ignores if on Vercel / purely static environment
+            });
+
+            // Show Toast
+            const toast = document.getElementById('saveToast');
+            document.getElementById('saveToastMsg').textContent = toastMessage || 'Saved successfully!';
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3000);
+        }
+
+        // Download JSON Backup
+        function downloadBackupJson() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appData, null, 2));
+            const dlAnchor = document.createElement('a');
+            dlAnchor.setAttribute("href", dataStr);
+            dlAnchor.setAttribute("download", "pastapro-data-backup.json");
+            dlAnchor.click();
+        }
+
+        // Reset to Factory Default
+        function resetToFactoryDefault() {
+            if (confirm('Reset all website data to initial factory defaults?')) {
+                localStorage.removeItem('pastapro_data');
+                appData = DEFAULT_DATA;
+                saveAppData('Reset to factory defaults.');
+                initAdminDashboard();
+            }
+        }
+    </script>
+</body>
+</html>

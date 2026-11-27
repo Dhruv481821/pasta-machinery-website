@@ -1,99 +1,149 @@
 // ==========================================================================
-// PASTAPRO MACHINES - TECHNICAL DATA & INTERACTIVITY ENGINE
+// PASTAPRO MACHINES - TECHNICAL DATA & INTERACTIVITY ENGINE (WITH CMS SYNC)
 // ==========================================================================
 
-const machineryData = {
-    'APEX-EXT-120': {
-        title: 'Industrial Pasta Extruder',
-        model: 'PASTAPRO-EXT-120',
-        category: 'extruder',
-        priceRange: '₹5,00,000 + GST',
-        capacity: '100 - 150 kg/hour',
-        description: 'Heavy-duty commercial food extruder designed for continuous pasta and macaroni extrusion. Manufactured with SS-304 food-grade contact materials, water-cooled extrusion barrel, and electronic variable-speed rotating cutter.',
-        specs: [
-            { label: 'Production Output', value: '100 to 150 kg/hour (finished pasta)' },
-            { label: 'Electric Power', value: '15 HP (11 kW) / 415V / 3-Phase' },
-            { label: 'Screw & Barrel Material', value: 'Hardened Nitrided Alloy with SS-304 Sleeve' },
-            { label: 'Extrusion Dies Supported', value: 'Penne, Elbow Macaroni, Fusilli, Shells' },
-            { label: 'Cooling System', value: 'Integrated Chilled Water Circulation Jacket' },
-            { label: 'Dough Vat Capacity', value: '35 kg batch vacuum mixing chamber' },
-            { label: 'Warranty & Support', value: '1-Year Comprehensive Warranty + Pan-India Service' }
-        ]
+const DEFAULT_DATA = {
+    settings: {
+        companyName: "PastaPro Machines",
+        phone: "+91 98765 43210",
+        whatsapp: "919876543210",
+        email: "sales@pastapro.in",
+        location: "New Delhi, India",
+        address: "Phase-2 Industrial Area, New Delhi, India",
+        startingPrice: "₹5,00,000 + GST",
+        announcement: "AUTOMATIC • HIGH PERFORMANCE • LONG LASTING",
+        adminPin: "admin123"
     },
-    'APEX-EXT-300': {
-        title: 'Pasta Making Machines (Continuous Commercial)',
-        model: 'PASTAPRO-EXT-300',
-        category: 'extruder',
-        priceRange: '₹12,00,000 + GST',
-        capacity: '250 - 300 kg/hour',
-        description: 'Advanced dual-vat continuous pasta production plant. Equipped with automated water and semolina dosing, de-aeration vacuum channel, and touchscreen control panel.',
-        specs: [
-            { label: 'Production Output', value: '250 to 300 kg/hour' },
-            { label: 'Motor Power', value: '28 HP (21 kW) / 415V 50Hz' },
-            { label: 'Vacuum Extraction', value: 'Built-in liquid ring pump (-0.08 MPa)' },
-            { label: 'Die Diameter', value: '180 mm quick-clamp bronze head' },
-            { label: 'Control Interface', value: 'Siemens / Delta Digital Touchscreen PLC' },
-            { label: 'Warranty', value: '12 Months Complete Guarantee' }
-        ]
-    },
-    'APEX-RAV-80': {
-        title: 'Ravioli & Filled Pasta Making Machine',
-        model: 'PASTAPRO-RAV-80',
-        category: 'ravioli',
-        priceRange: '₹6,50,000 + GST',
-        capacity: '60 - 90 kg/hour',
-        description: 'Precision automated double-sheet ravioli machine. Accepts various fillings (vegetables, cheese, meat) with adjustable dosing piston, interchangeable moulding rollers, and automatic scrap separator.',
-        specs: [
-            { label: 'Production Speed', value: '60 to 90 kg/hour' },
-            { label: 'Sheet Width', value: '160 mm dual calibrated sheet rollers' },
-            { label: 'Filling System', value: 'Continuous piston pump with variable volume' },
-            { label: 'Power Rating', value: '3.5 HP (2.6 kW) / 220V or 415V' },
-            { label: 'Sanitary Standard', value: 'Full Food-Grade SS-304 washdown design' },
-            { label: 'Shapes Supported', value: 'Square, Round, Half-Moon, Triangle' }
-        ]
-    },
-    'APEX-DRY-5T': {
-        title: 'Pasta Drying Chamber',
-        model: 'PASTAPRO-DRY-5T',
-        category: 'dryer',
-        priceRange: '₹7,50,000 + GST',
-        capacity: '300 - 500 kg/batch',
-        description: 'Energy-efficient multi-tier circulation drying room for uniform moisture extraction down to 12.5%. Features digital humidity expulsion sensors, insulated 100mm panels, and bi-directional air blowers.',
-        specs: [
-            { label: 'Drying Capacity', value: '300 to 500 kg per drying cycle' },
-            { label: 'Tray Capacity', value: '100 to 120 Food-Grade Wooden/SS Trays' },
-            { label: 'Heating Method', value: 'Electric Fin Heaters / Gas Burner / Steam Coil' },
-            { label: 'Circulation Fans', value: '4 x High-Volume Reversible Axial Blowers' },
-            { label: 'Thermal Insulation', value: 'High-Density Rockwool (Cold Outer Shell)' },
-            { label: 'Power Consumption', value: '12 kW to 18 kW' }
-        ]
-    },
-    'APEX-PACK-10H': {
-        title: 'Automatic Packaging Machine',
-        model: 'PASTAPRO-PACK-10H',
-        category: 'packaging',
-        priceRange: '₹6,80,000 + GST',
-        capacity: '45 - 65 Packets/min',
-        description: 'Computerized combination 10-head multi-weighed vertical form-fill-seal (VFFS) machine. Specially configured for fragile pasta and macaroni to prevent edge chipping.',
-        specs: [
-            { label: 'Packaging Speed', value: '45 to 65 pouches/minute' },
-            { label: 'Weighing Accuracy', value: '± 0.5g to 1.0g' },
-            { label: 'Pouch Sizes', value: '100g, 200g, 500g, 1kg pillows & gussets' },
-            { label: 'Flushing Feature', value: 'Nitrogen gas flushing ready' },
-            { label: 'Power Rating', value: '4.5 kW' }
-        ]
-    }
+    machines: [
+        {
+            id: "APEX-EXT-120",
+            model: "PASTAPRO-EXT-120",
+            title: "Industrial Pasta Extruder",
+            category: "extruder",
+            price: "₹5,00,000 + GST",
+            capacity: "100 - 150 kg/hour",
+            badge: "High Capacity • Fully Automatic",
+            image: "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=600&q=80",
+            description: "Heavy-duty commercial food extruder designed for continuous pasta and macaroni extrusion. Manufactured with SS-304 food-grade contact materials, water-cooled extrusion barrel, and electronic variable-speed rotating cutter.",
+            specs: [
+                { label: "Production Output", value: "100 to 150 kg/hour (finished pasta)" },
+                { label: "Electric Power", value: "15 HP (11 kW) / 415V / 3-Phase" },
+                { label: "Screw & Barrel Material", value: "Hardened Nitrided Alloy with SS-304 Sleeve" },
+                { label: "Extrusion Dies Supported", value: "Penne, Elbow Macaroni, Fusilli, Shells" },
+                { label: "Cooling System", value: "Integrated Chilled Water Circulation Jacket" },
+                { label: "Dough Vat Capacity", value: "35 kg batch vacuum mixing chamber" },
+                { label: "Warranty & Support", value: "1-Year Comprehensive Warranty + Pan-India Service" }
+            ]
+        },
+        {
+            id: "APEX-EXT-300",
+            model: "PASTAPRO-EXT-300",
+            title: "Pasta Making Machines (Commercial)",
+            category: "extruder",
+            price: "₹12,00,000 + GST",
+            capacity: "250 - 300 kg/hour",
+            badge: "High Efficiency • Continuous",
+            image: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=600&q=80",
+            description: "Advanced dual-vat continuous pasta production plant. Equipped with automated water and semolina dosing, de-aeration vacuum channel, and touchscreen control panel.",
+            specs: [
+                { label: "Production Output", value: "250 to 300 kg/hour" },
+                { label: "Motor Power", value: "28 HP (21 kW) / 415V 50Hz" },
+                { label: "Vacuum Extraction", value: "Built-in liquid ring pump (-0.08 MPa)" },
+                { label: "Die Diameter", value: "180 mm quick-clamp bronze head" },
+                { label: "Control Interface", value: "Siemens / Delta Digital Touchscreen PLC" }
+            ]
+        },
+        {
+            id: "APEX-RAV-80",
+            model: "PASTAPRO-RAV-80",
+            title: "Ravioli Making Machines",
+            category: "ravioli",
+            price: "₹6,50,000 + GST",
+            capacity: "60 - 90 kg/hour",
+            badge: "Precision Filling • Interchangeable Rollers",
+            image: "https://images.unsplash.com/photo-1581092162384-8987c1d64718?auto=format&fit=crop&w=600&q=80",
+            description: "Precision automated double-sheet ravioli machine. Accepts various fillings (vegetables, cheese, meat) with adjustable dosing piston, interchangeable moulding rollers, and automatic scrap separator.",
+            specs: [
+                { label: "Production Speed", value: "60 to 90 kg/hour" },
+                { label: "Sheet Width", value: "160 mm dual calibrated sheet rollers" },
+                { label: "Filling System", value: "Continuous piston pump with variable volume" },
+                { label: "Power Rating", value: "3.5 HP (2.6 kW)" },
+                { label: "Shapes Supported", value: "Square, Round, Half-Moon, Triangle" }
+            ]
+        },
+        {
+            id: "APEX-DRY-5T",
+            model: "PASTAPRO-DRY-5T",
+            title: "Pasta Drying Chamber",
+            category: "dryer",
+            price: "₹7,50,000 + GST",
+            capacity: "300 - 500 kg/batch",
+            badge: "Energy Efficient • Large Capacity",
+            image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=600&q=80",
+            description: "Energy-efficient multi-tier circulation drying room for uniform moisture extraction down to 12.5%. Features digital humidity expulsion sensors, insulated 100mm panels, and bi-directional air blowers.",
+            specs: [
+                { label: "Drying Capacity", value: "300 to 500 kg per drying cycle" },
+                { label: "Tray Capacity", value: "100 to 120 Food-Grade Wooden/SS Trays" },
+                { label: "Heating Method", value: "Electric Fin Heaters / Gas Burner / Steam Coil" },
+                { label: "Power Consumption", value: "12 kW to 18 kW" }
+            ]
+        },
+        {
+            id: "APEX-PACK-10H",
+            model: "PASTAPRO-PACK-10H",
+            title: "Automatic Packaging Machine",
+            category: "packaging",
+            price: "₹6,80,000 + GST",
+            capacity: "45 - 65 Packets/min",
+            badge: "Fast • Reliable • Smart Control",
+            image: "https://images.unsplash.com/photo-1587293852726-70cdb56c2866?auto=format&fit=crop&w=600&q=80",
+            description: "Computerized combination 10-head multi-weighed vertical form-fill-seal (VFFS) machine. Specially configured for fragile pasta and macaroni to prevent edge chipping.",
+            specs: [
+                { label: "Packaging Speed", value: "45 to 65 pouches/minute" },
+                { label: "Weighing Accuracy", value: "± 0.5g to 1.0g" },
+                { label: "Pouch Sizes", value: "100g, 200g, 500g, 1kg pillows & gussets" },
+                { label: "Flushing Feature", value: "Nitrogen gas flushing ready" },
+                { label: "Power Rating", value: "4.5 kW" }
+            ]
+        }
+    ]
 };
+
+// Load dynamic data from localStorage or fallback
+let currentSiteData = JSON.parse(localStorage.getItem('pastapro_data')) || DEFAULT_DATA;
 
 // ==========================================================================
 // INITIALIZATION
 // ==========================================================================
 document.addEventListener('DOMContentLoaded', () => {
+    applyLiveSettings();
     initEstimator();
     initMobileDrawer();
     initRfqEngine();
     initSearch();
 });
+
+// Apply dynamic settings from Admin Panel
+function applyLiveSettings() {
+    const s = currentSiteData.settings || DEFAULT_DATA.settings;
+
+    // Update phone & whatsapp links
+    const phoneClean = (s.whatsapp || '919876543210').replace(/[^0-9]/g, '');
+    document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a => {
+        const textParam = a.href.split('text=')[1] || '';
+        a.href = `https://wa.me/${phoneClean}?text=${textParam}`;
+    });
+
+    document.querySelectorAll('a[href^="tel:"]').forEach(a => {
+        a.href = `tel:${s.phone || '+919876543210'}`;
+        a.querySelectorAll('span').forEach(sp => sp.textContent = s.phone);
+    });
+
+    document.querySelectorAll('a[href^="mailto:"]').forEach(a => {
+        a.href = `mailto:${s.email || 'sales@pastapro.in'}`;
+        a.querySelectorAll('span').forEach(sp => sp.textContent = s.email);
+    });
+}
 
 // 1. Mobile Drawer
 function initMobileDrawer() {
@@ -118,18 +168,17 @@ function initSearch() {
         input.addEventListener('keyup', (e) => {
             if (e.key === 'Enter' || input.value.length > 2) {
                 const term = input.value.toLowerCase();
-                const matchedKey = Object.keys(machineryData).find(key => {
-                    const item = machineryData[key];
-                    return item.title.toLowerCase().includes(term) ||
-                           item.category.toLowerCase().includes(term) ||
-                           item.description.toLowerCase().includes(term);
+                const matched = (currentSiteData.machines || DEFAULT_DATA.machines).find(m => {
+                    return m.title.toLowerCase().includes(term) ||
+                           m.category.toLowerCase().includes(term) ||
+                           (m.description && m.description.toLowerCase().includes(term));
                 });
 
-                if (matchedKey) {
-                    openDetailModal(matchedKey);
+                if (matched) {
+                    openDetailModal(matched.id);
                 } else {
-                    const featuredSection = document.getElementById('featured');
-                    if (featuredSection) featuredSection.scrollIntoView({ behavior: 'smooth' });
+                    const featured = document.getElementById('featured');
+                    if (featured) featured.scrollIntoView({ behavior: 'smooth' });
                 }
             }
         });
@@ -138,17 +187,23 @@ function initSearch() {
 
 // 3. Technical Specs Modal
 function openDetailModal(key) {
-    const item = machineryData[key];
+    const list = currentSiteData.machines || DEFAULT_DATA.machines;
+    const item = list.find(m => m.id === key) || list[0];
     if (!item) return;
 
     document.getElementById('modalMachineTitle').textContent = item.title;
-    document.getElementById('modalMachineCode').textContent = `${item.model} • ${item.priceRange}`;
-    document.getElementById('modalMachineDesc').textContent = item.description;
+    document.getElementById('modalMachineCode').textContent = `${item.model} • ${item.price}`;
+    document.getElementById('modalMachineDesc').textContent = item.description || '';
 
     const tbody = document.getElementById('modalSpecsTableBody');
     tbody.innerHTML = '';
 
-    item.specs.forEach((spec, i) => {
+    const specs = item.specs || [
+        { label: "Production Output", value: item.capacity || "Commercial Grade" },
+        { label: "Warranty", value: "1-Year Comprehensive Warranty" }
+    ];
+
+    specs.forEach((spec, i) => {
         const tr = document.createElement('tr');
         tr.className = i % 2 === 0 ? 'bg-white' : 'bg-slate-50';
         tr.innerHTML = `
@@ -281,9 +336,19 @@ function initEstimator() {
     calculate();
 }
 
-// 7. RFQ & WhatsApp Submissions
+// 7. RFQ & WhatsApp Submissions (Stores Inquiries into Owner's Inbox)
 function initRfqEngine() {
-    const phoneNumber = "919876543210";
+    const s = currentSiteData.settings || DEFAULT_DATA.settings;
+    const phoneNumber = (s.whatsapp || '919876543210').replace(/[^0-9]/g, '');
+
+    function logInquiry(inquiry) {
+        const inquiries = JSON.parse(localStorage.getItem('pastapro_inquiries')) || [];
+        inquiries.unshift({
+            ...inquiry,
+            date: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+        });
+        localStorage.setItem('pastapro_inquiries', JSON.stringify(inquiries));
+    }
 
     const rfqForm = document.getElementById('rfqForm');
     const rfqWhatsApp = document.getElementById('whatsappSubmitBtn');
@@ -291,6 +356,14 @@ function initRfqEngine() {
     if (rfqForm) {
         rfqForm.addEventListener('submit', (e) => {
             e.preventDefault();
+            const name = document.getElementById('rfqName').value.trim();
+            const phone = document.getElementById('rfqPhone').value.trim();
+            const city = document.getElementById('rfqCity').value.trim();
+            const machine = document.getElementById('rfqCapacity').value;
+            const message = document.getElementById('rfqMessage').value.trim();
+
+            logInquiry({ name, phone, city, machine, message });
+
             document.getElementById('formSuccessAlert').classList.remove('hidden');
             rfqForm.reset();
         });
@@ -303,6 +376,8 @@ function initRfqEngine() {
             const city = document.getElementById('rfqCity').value.trim() || 'India';
             const machine = document.getElementById('rfqCapacity').value;
             const message = document.getElementById('rfqMessage').value.trim() || 'Please share detailed quotation & video link.';
+
+            logInquiry({ name, phone, city, machine, message });
 
             const text = `*New Machinery Inquiry - PastaPro Machines*%0A%0A` +
                          `*Name:* ${encodeURIComponent(name)}%0A` +
@@ -321,6 +396,12 @@ function initRfqEngine() {
     if (qqForm) {
         qqForm.addEventListener('submit', (e) => {
             e.preventDefault();
+            const name = document.getElementById('qqName').value.trim();
+            const phone = document.getElementById('qqPhone').value.trim();
+            const city = document.getElementById('qqCity').value.trim();
+
+            logInquiry({ name, phone, city, machine: activeQuoteTarget, message: "Quick Quote Request" });
+
             alert(`Thank you! Your quotation request for "${activeQuoteTarget}" has been recorded.`);
             closeQuoteModal();
             qqForm.reset();
@@ -332,6 +413,8 @@ function initRfqEngine() {
             const name = document.getElementById('qqName').value.trim() || 'Customer';
             const phone = document.getElementById('qqPhone').value.trim() || 'N/A';
             const city = document.getElementById('qqCity').value.trim() || 'India';
+
+            logInquiry({ name, phone, city, machine: activeQuoteTarget, message: "WhatsApp Quick Quote" });
 
             const text = `*Inquiry - PastaPro Machines*%0A%0A` +
                          `*Machine:* ${encodeURIComponent(activeQuoteTarget)}%0A` +
